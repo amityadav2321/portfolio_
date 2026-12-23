@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Core Surfaces */
+  --color-obsidian: #06070a;
+  --color-graphite: #0d1016;
+  --color-slate-surface: #131822;
+
+  /* Ink / Typography */
+  --color-ink: #f3f5f8;
+  --color-ink-secondary: #a1aec2;
+  --color-ink-muted: #8592a8;
+
+  /* Electric Blue Accent System */
+  --color-accent: #2f7bff;
+  --color-accent-bright: #5da0ff;
+  --color-accent-dim: #1d4ed8;
+  --color-status-live: #22c55e;
+
+  /* Structural Borders */
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+  --color-line-accent: rgba(47, 123, 255, 0.45);
+
+  /* Semantic Aliases */
+  --color-background: var(--color-obsidian);
+  --color-foreground: var(--color-ink);
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-editorial: 2px;
+  --radius-panel: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+  --background: #06070a;
+  --foreground: #f3f5f8;
+}
+
+html {
+  background-color: #06070a;
+  color: #f3f5f8;
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(47, 123, 255, 0.35);
+  color: #f3f5f8;
+}
+
+:focus-visible {
+  outline: 2px solid #5da0ff;
+  outline-offset: 3px;
+}
+
+/* Subtle architectural coordinate grid used behind non-3D/section backdrops */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Subtle hairline radial atmospheric wash — restrained, no purple/neon spam */
+.bg-core-atmosphere {
+  background-image:
+    radial-gradient(60% 45% at 72% 28%, rgba(47, 123, 255, 0.11), transparent 70%),
+    radial-gradient(45% 35% at 15% 80%, rgba(47, 123, 255, 0.05), transparent 70%);
+}
+
+/* Editorial container */
+.editorial-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Display heading helper */
+.font-display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Fluid reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

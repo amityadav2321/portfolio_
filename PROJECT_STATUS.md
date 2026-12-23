@@ -1,0 +1,468 @@
+# PROJECT STATUS — AMIT YADAV PORTFOLIO
+
+Last Updated: 23 December 2026
+
+## 1. PROJECT OVERVIEW
+
+Project Name: portfolio
+
+Owner: Amit Yadav
+
+Project Path:
+`D:\Projects\portfolio`
+
+Project Type:
+Premium immersive 3D personal developer portfolio.
+
+Main Objective:
+Build an original, high-end, interactive 3D portfolio that combines professional software engineering presentation with immersive visual storytelling.
+
+The portfolio must represent Amit as a Full-Stack Developer and Backend Engineer.
+
+It must be visually exceptional without compromising readability, performance, responsiveness, or professional credibility.
+
+---
+
+## 2. CREATIVE VISION
+
+Preferred Design Direction:
+
+Premium futuristic + dark editorial + immersive 3D.
+
+Preferred visual characteristics:
+- Deep dark backgrounds.
+- Electric blue accents.
+- Sophisticated neutral colors.
+- High-quality typography.
+- Cinematic lighting.
+- 3D environments.
+- Interactive navigation.
+- Smooth scroll animations.
+- Creative project showcases.
+- Responsive layouts.
+
+### Main Creative References
+
+1. Jordan Breton:
+https://jordan-breton.com/
+
+Main inspiration: Immersive 3D world, floating environment, atmospheric depth, and camera storytelling.
+
+2. ITom:
+https://itomdev.com/
+
+Main inspiration: Interactive navigation, creative 3D storytelling, transitions, and exploration.
+
+3. Lusion:
+https://lusion.co/
+
+Main inspiration: Premium visual art direction, 3D quality, motion design, and sophisticated composition.
+
+### Creative combination
+
+- Jordan Breton: 3D world.
+- ITom: Interactive storytelling.
+- Lusion: Visual polish.
+
+The final concept must be original and not a clone of these websites.
+
+Creative concept: Concept A — "The System Core" (Architectural Compute Monolith), selected as baseline direction after user approved moving to Phase 3.
+
+Final visual design system: Dark Editorial + Electric Blue (`#06070A` obsidian, `#0D1016` graphite, `#2F7BFF` / `#5DA0FF` electric blue accents, `Space Grotesk` + `Geist` + `Geist Mono`).
+
+---
+
+## 3. PROFESSIONAL PROFILE
+
+Name: Amit Yadav
+
+Current Role: Software Engineer Intern at Thoughtsketch Technologies.
+
+Professional Positioning:
+Full-Stack Developer | Backend Engineer
+
+GitHub:
+https://github.com/amityadav2321
+
+LinkedIn:
+https://www.linkedin.com/in/amit-yadav23/
+
+Existing Portfolio:
+https://getportfolio-23.vercel.app/
+
+The existing portfolio is outdated and will be redesigned completely.
+
+Use verified professional information only.
+
+---
+
+## 4. PROJECTS TO SHOWCASE
+
+### KnowledgeOS
+Enterprise knowledge intelligence platform involving document discovery, semantic search, knowledge retrieval, and workflow automation.
+
+Accuracy note:
+Amit developed the frontend and backend portions but did not personally implement the AI service itself.
+
+### Connectify
+Real-time communication and connection application involving authentication, profiles, connections, and messaging.
+
+### DevPilot
+AI-assisted developer tool involving repository understanding, indexing, chat sessions, and backend engineering.
+
+### CallNix
+Room-based audio/video communication project using WebRTC.
+
+Project descriptions, screenshots, repository details, and live links must be verified before publishing.
+
+Do not invent metrics or implementation claims.
+
+---
+
+## 5. CURRENT TECHNICAL STACK
+
+### Installed tools
+- Node.js 24.11.1
+- npm 11.6.2
+- Git 2.48.1
+- Ollama 0.40.25
+
+### Framework and libraries
+- Next.js 16.5.3
+- React 19.3.1
+- React DOM 19.3.1
+- TypeScript 5.9.3
+- Tailwind CSS 4.3.3
+- Three.js 0.188.0
+- React Three Fiber 9.8.2
+- React Three Drei 10.7.9
+- GSAP 3.15.1
+- Motion 15.0.3
+- Lenis 1.3.32
+- Lucide React 1.96.0
+- ESLint 9.39.5
+- `@types/three` 0.188.0 (devDependency added in Phase 3)
+
+Note:
+Verify the installed versions directly in package.json when necessary.
+
+---
+
+## 6. COMPLETED WORK
+
+### Environment setup
+- [x] Node.js installed and verified.
+- [x] npm installed and verified.
+- [x] Git installed and verified.
+- [x] Ollama installed and verified.
+- [x] Next.js application created.
+- [x] TypeScript configured.
+- [x] Tailwind CSS configured.
+- [x] Git repository initialized by create-next-app.
+
+### Dependencies
+- [x] Three.js installed.
+- [x] React Three Fiber installed.
+- [x] React Three Drei installed.
+- [x] GSAP installed.
+- [x] Motion installed.
+- [x] Lenis installed.
+- [x] Lucide React installed.
+- [x] ESLint 9 installed.
+
+### Verification
+- [x] npm install completed.
+- [x] npm reported zero vulnerabilities.
+- [x] `npm ls --depth=0` executed.
+- [x] `npx eslint .` passed.
+- [x] `npm run build` passed.
+- [x] TypeScript production build passed.
+- [x] Static page generation succeeded.
+
+### Documentation
+- [x] AGENTS.md created.
+- [x] PROJECT_STATUS.md created.
+- [x] TASKS.md created.
+
+---
+
+### Phase 2 — Creative Research & Architecture
+- [x] High-level browser overview of `jordan-breton.com`, `itomdev.com`, and `lusion.co` completed.
+- [x] Local project audit completed (Next.js 16.5.3 config, dependencies, font override, missing `@types/three`).
+- [x] Three original creative concepts proposed and compared (Concept A: The System Core recommended).
+- [x] Visual design system, technical architecture, and milestone roadmap documented.
+
+### Phase 3 — Foundation & Global UI (Milestone 1)
+- [x] `@types/three` (`^0.188.0`) added to `devDependencies`.
+- [x] Global design tokens, Tailwind v4 `@theme inline` palette, architectural grid backdrop, and reduced-motion rules configured in `src/app/globals.css`.
+- [x] Typography configured (`Space Grotesk`, `Geist`, `Geist Mono`) in `src/app/layout.tsx` with proper metadata and viewport theme.
+- [x] Typed data layer created (`src/types/portfolio.ts`, `src/data/profile.ts`, `src/data/experience.ts`, `src/data/skills.ts`, `src/data/projects.ts`) using verified facts only.
+- [x] Zero-rerender `scrollStore` (`src/lib/scrollStore.ts`), safe GSAP helper (`src/lib/gsap.ts`), `useReducedMotion`, and `useSectionSpy` hooks created.
+- [x] Reusable UI primitives (`Button`/`ButtonLink`, `Eyebrow`, `Tag`, `SkipLink`) built.
+- [x] Layout shell built (`SmoothScrollProvider`, `Header`, `MobileDrawer`, `NavRail`, `Footer`).
+- [x] Foundation semantic page shell built in `src/app/page.tsx`.
+- [x] Verified: `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed cleanly.
+
+### Phase 4 — Hero, Intro & Core 3D Stage (Milestone 2)
+- [x] Device-tier (`useDeviceTier`) and WebGL capability (`useWebGLSupport`) hooks implemented.
+- [x] Custom lightweight GLSL shaders (`src/scene/shaders/fresnelEdge.ts`) for pulsing inner core scanline & Fresnel rim glow.
+- [x] Procedural studio `LightingRig` (`<Environment>` + `<Lightformer>` strips; zero external HDR downloads).
+- [x] Sculptural `MonolithCore` (4 scroll-disassembling architectural slabs, central spine, hairline datum rings) and `AmbientGrid` (tiered deterministic ticks).
+- [x] `SceneDirector` (scroll + pointer parallax via `scrollStore`, aspect-aware desktop/mobile framing, reduced-motion safe).
+- [x] `SceneCanvas` (R3F `<Canvas>`, ErrorBoundary, WebGL context-loss recovery, Drei `<PerformanceMonitor>` adaptive DPR, ACES filmic tone mapping) + `SceneStageLoader` (`next/dynamic` `ssr: false`).
+- [x] Intentional `ArchitecturalFallback` (isometric SVG/CSS monolith composition when WebGL is unavailable/disabled).
+- [x] Lightweight skippable `IntroCurtain` (`<1s` odometer reveal, `Escape`/`Enter` + Skip button, `sessionStorage` once per tab, skipped for reduced motion).
+- [x] Dedicated `Hero` section (`src/components/sections/Hero.tsx`) with GSAP entrance choreography integrated above the live 3D stage.
+- [x] Verified: `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed cleanly inside sandbox.
+
+### Phases 5–6 — About, Experience & Skills (Milestone 3)
+- [x] `scrollStore.highlightedLayer` added for zero-rerender 2D-to-3D monolith slab coupling.
+- [x] `MonolithCore` updated to glide out (`+Z`) and illuminate individual slab optical plates on hover/focus/tap.
+- [x] Dedicated `About.tsx` section with GSAP ScrollTrigger reveals, focus areas, and interactive 4-layer System Core legend (`L1`–`L4`).
+- [x] Dedicated `Experience.tsx` section presenting verified `Thoughtsketch Technologies — Software Engineer Intern` entry with zero invented dates or metrics.
+- [x] Dedicated `Skills.tsx` section with interactive category tabs (`All` + 6 categories), Motion layout transitions, monolith slab coupling, and confirmation notes on focused tabs.
+- [x] Integrated into `src/app/page.tsx`.
+- [x] Verified: `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed cleanly inside sandbox.
+
+### Phase 7 — Featured Project Experiences (Milestone 4)
+- [x] `scrollStore.activeProject` + `subscribeActiveProject` added so a single WebGL context morphs cleanly between `MonolithCore` and the selected project sculpture (zero duplicate canvases!).
+- [x] 4 bespoke procedural 3D sculptures created in `src/scene/sculptures/ProjectSculptures.tsx` (`KnowledgeOS`, `Connectify`, `DevPilot`, `CallNix`).
+- [x] `MonolithCore` smoothly scales out when viewing `#projects`, giving each sculpture clean focal space.
+- [x] Bespoke 2D architectural SVG schematics created (`src/components/projects/ProjectSchematic.tsx`) so non-WebGL/mobile visitors get crisp visual identity.
+- [x] Asymmetric editorial Split Stage `Projects.tsx` (numbered index + sticky dossier panel — no identical card grids) preserving all accuracy notes (including KnowledgeOS AI/RAG scope boundary).
+- [x] Accessible `ProjectDrawer.tsx` (`role="dialog"`, Escape close, scroll lock, backdrop dismiss, verified links only).
+- [x] Shareable static routes at `/projects/[slug]` (`generateStaticParams` + `generateMetadata` + prev/next case-study navigation).
+- [x] Verified: `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed cleanly (all 4 project pages statically prerendered).
+
+### Phases 8–9 — Contact, Footer & Motion Polish (Milestone 5)
+- [x] Dedicated `Contact.tsx` section built with GSAP ScrollTrigger reveals, verified LinkedIn/GitHub channels card, and conditional copy-email button (activates once `PROFILE.email` is populated).
+- [x] Refined `Footer.tsx` with `next/link` section anchors, verified social links, and back-to-top action.
+- [x] Zero-rerender `ScrollProgressBar.tsx` pinned along top viewport edge (`scaleX` driven via rAF reading `scrollStore.progress`, hidden for reduced motion).
+- [x] `SceneDirector.tsx` updated with calm horizon pull-back angle approaching the Contact conclusion.
+- [x] `MonolithCore.tsx` updated with clamped scroll-velocity tilt for weighted physical inertia (disabled under reduced motion).
+- [x] `Header.tsx` updated to use `next/link` for `/#section` navigation from `/projects/[slug]` subpages.
+- [x] Verified: `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed cleanly inside sandbox.
+
+### Phase 10 — Testing, Live Browser QA & Fixes (Milestone 6)
+- [x] Live production build served on `http://localhost:3005` and audited across desktop (`1440×900`), tablet (~`847px`), and mobile (`390×844`).
+- [x] Zero console errors, zero hydration warnings, zero failed asset/API requests; WebGL 3D `<canvas>` verified rendering cleanly.
+- [x] Fixed `ProjectDrawer` portal (`createPortal` to `document.body`) so `backdrop-filter` on `#projects` no longer traps the drawer.
+- [x] Removed internal `"pending confirmation"` / `"Details Pending"` notes from public UI (fields preserved in `src/data/*`).
+- [x] Eliminated `NavRail` overlap at `1440px` (`min-[1560px]:flex`).
+- [x] Added dedicated tablet/mobile radial readability scrim in `SceneCanvas.tsx`.
+- [x] Made `About` `L1–L4` stack-layer buttons click-pinnable with `aria-pressed`.
+- [x] Fitted all 7 `Skills` category tabs cleanly onto 1 row at `1440px` (`lg:flex-nowrap`).
+- [x] Fixed Footer `"Back to top"` link to `<Link href="/#hero">` so it works from `/projects/[slug]`.
+- [x] Enlarged `ProjectSchematic` SVG framing with layered architectural grid + radial glow.
+- [x] Boosted `--color-ink-muted` (`#647084` → `#8592a8`) for crisp WCAG AA mobile/desktop contrast.
+- [x] Re-verified live in browser (5/5 checks PASS) + `npx tsc --noEmit` + `npm run lint` + `npm run build` all green.
+
+### Phase 11 — Verified Resume Data Integration & Deployment Prep
+- [x] Static `src/app/sitemap.ts` (`/sitemap.xml`) and `src/app/robots.ts` (`/robots.txt`) added using `NEXT_PUBLIC_SITE_URL`.
+- [x] Custom `src/app/icon.svg` (`AY` obsidian/electric-blue monogram favicon) added.
+- [x] Custom dark editorial `src/app/not-found.tsx` added.
+- [x] `metadataBase` wired in `src/app/layout.tsx`.
+- [x] Real resume details plugged into `src/data/{profile,skills,projects,credentials}.ts` (email, location, CGPA, DSA solved, full skills, all 4 projects, education, achievements, certifications; phone intentionally omitted for privacy; `KnowledgeOS` AI/RAG scope boundary preserved).
+- [x] Verified Education, Achievements, Certifications & Snapshot Metrics rendered cleanly in `About.tsx` and `Experience.tsx`.
+- [x] Turnkey free Vercel Hobby deployment checklist written in `DEPLOYMENT.md`.
+- [x] Final build passed (`npx tsc --noEmit`, `npm run lint`, `npm run build` — 12/12 static pages generated).
+
+## 7. CURRENT IMPLEMENTATION STATUS
+
+Current phase:
+
+COMPLETE — DEPLOYMENT READY (Awaiting final content plug-in & live Vercel push by Amit).
+
+Every planned engineering phase (Phases 1–10) and deployment prep (Phase 11 scaffolding, SEO, custom 404/favicon, `DEPLOYMENT.md`) is complete, live-QA verified, and building cleanly to static output.
+
+---
+
+## 8. DEVELOPMENT ENVIRONMENT
+
+Project root:
+
+`D:\Projects\portfolio`
+
+Framework: Next.js App Router.
+
+Source directory: `src/`
+
+Static assets directory: `public/`
+
+Shared documentation:
+- AGENTS.md
+- PROJECT_STATUS.md
+- TASKS.md
+
+The project must continue using its existing Next.js application.
+
+Do not recreate the project.
+
+---
+
+## 9. IMPORTANT PROJECT DECISIONS
+
+### Decision 1 — Original creative direction
+The portfolio must combine inspiration from Jordan Breton, ITom, and Lusion without copying their designs.
+
+Status: Pending final creative approval.
+
+### Decision 2 — Free tools and assets
+Prefer free and open-source libraries, models, fonts, and services.
+
+Status: Approved principle.
+
+### Decision 3 — Performance
+3D must be optimized and adapted for mobile and lower-end devices.
+
+Status: Approved principle.
+
+### Decision 4 — Professional accuracy
+Never exaggerate Amit's project contributions or professional achievements.
+
+Status: Mandatory.
+
+### Decision 5 — Multi-agent development
+All coding agents must share the same documentation and project folder.
+
+Only one agent may edit at a time.
+
+Status: Approved.
+
+### Decision 6 — Concept A: "The System Core"
+Architectural compute monolith centerpiece in obsidian, graphite, and restrained electric blue, with procedural geometry and custom Fresnel/rim shaders instead of heavy downloaded GLBs or multi-pass postprocessing.
+
+Status: Baseline approved (moving into implementation).
+
+### Decision 7 — Zero-rerender scroll store & Lenis/GSAP split
+`src/lib/scrollStore.ts` stores mutable scroll progress, velocity, and pointer coordinates read directly by R3F's `useFrame`. `SmoothScrollProvider` syncs Lenis with GSAP's ticker and bypasses smooth scroll automatically for `prefers-reduced-motion` and coarse touch pointers.
+
+Status: Implemented.
+
+### Decision 8 — Factual safety for unconfirmed fields
+Missing repo URLs, live demos, email, dates, and project metrics are kept as `null` or empty arrays inside `src/data/*` rather than fabricated.
+
+Status: Implemented.
+
+---
+
+## 10. CURRENT BLOCKERS
+
+No build, lint, or TypeScript blockers.
+
+Open content confirmations needed before Phase 7 / launch:
+- Exact GitHub URLs, live demo URLs, tech stacks, contributions, and screenshots for `KnowledgeOS`, `Connectify`, `DevPilot`, and `CallNix` (search of `site:github.com/amityadav2321` did not return indexed matches for those names).
+- `Thoughtsketch Technologies` dates, responsibilities, tech stack, and verified highlights.
+- Final verified skills list across all 6 categories.
+- Public email address (optional location/resume PDF).
+
+---
+
+## 11. NEXT IMMEDIATE TASK
+
+Final **Phase 11 — Content Plug-in & Free Deployment**:
+
+1. Plug in Amit's verified details into `src/data/*` (and screenshots into `public/projects/`) whenever ready:
+   - `src/data/profile.ts`: `email`, optional `location`.
+   - `src/data/experience.ts`: Thoughtsketch Technologies dates, verified responsibilities, tech stack.
+   - `src/data/skills.ts`: final verified stack lists across all 6 categories.
+   - `src/data/projects.ts`: exact `githubUrl`, `liveUrl`, `contribution`, `engineeringDecisions`, `stack`, and `imageUrl` for `KnowledgeOS`, `Connectify`, `DevPilot`, and `CallNix`.
+2. Re-run `npx tsc --noEmit`, `npm run lint`, and `npm run build`.
+3. Push to GitHub and deploy free on Vercel Hobby (zero paid APIs, assets, or services required).
+4. Verify live deployed URL across desktop & mobile.
+
+---
+
+## 12. AGENT HANDOFF LOG
+
+For each completed development task, record:
+
+- Date.
+- AI agent.
+- Task completed.
+- Files changed.
+- Technical decisions.
+- Verification performed.
+- Outstanding issues.
+- Next recommended task.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Real Resume Data Integration
+- **Tasks completed:** Populated verified profile, skills, projects, education, certifications, and achievements from Amit's two provided resumes.
+- **Files added/changed:** `src/data/{profile,skills,projects,credentials}.ts`, `src/components/sections/{About,Experience}.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Published `itsamityadav2307@gmail.com` and `Pune, India` (kept phone number private unless requested); strictly preserved `AGENTS.md` accuracy rule for `KnowledgeOS` (Project Lead & Primary Developer for frontend/backend/workflow engine — not claiming personal coding of the standalone AI/RAG service); kept raw project repo/live/LeetCode/Code360 URLs `null` until exact links are supplied.
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed, 0 errors/warnings), `npm run build` (passed; 12/12 static pages). Production server restarted on `http://localhost:3005`.
+- **Outstanding issues:** Optional exact URLs (project GitHub/Live links, LeetCode, Code360), Thoughtsketch Technologies dates/bullets, and project screenshots can be added anytime before deploying to Vercel Hobby.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Phase 11 (Deployment Prep & SEO)
+- **Tasks completed:** Added production SEO/routing essentials and turnkey free Vercel Hobby deployment documentation.
+- **Files added/changed:** `src/app/{sitemap.ts,robots.ts,icon.svg,not-found.tsx,layout.tsx}`, `DEPLOYMENT.md`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Used `NEXT_PUBLIC_SITE_URL` env fallback for `metadataBase`, `sitemap.xml`, and `robots.txt`; kept `favicon.ico` untouched per AGENTS.md rule (never delete without approval) while adding `icon.svg`.
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed, 0 errors/warnings), `npm run build` (passed; 12/12 static pages including `/icon.svg`, `/robots.txt`, `/sitemap.xml`, and all 4 `/projects/[slug]` routes). Production server restarted on `http://localhost:3005`.
+- **Outstanding issues:** Ready for Amit to swap in verified personal details (`src/data/*` + `public/projects/`) and push to GitHub / Vercel Hobby.
+- **Next recommended task:** Commit/push to GitHub, deploy on Vercel Hobby with `NEXT_PUBLIC_SITE_URL`, and verify the public URL.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Milestone 6 (Phase 10 Live QA & Fixes)
+- **Tasks completed:** Live browser QA against `http://localhost:3005`, fixed 8 real layout/UX/a11y/copy issues, rebuilt, and re-verified 5/5 checks PASS.
+- **Files changed:** `src/app/globals.css`, `src/app/projects/[slug]/page.tsx`, `src/components/layout/{Footer,NavRail}.tsx`, `src/components/projects/{ProjectDrawer,ProjectSchematic}.tsx`, `src/components/sections/{About,Contact,Experience,Skills}.tsx`, `src/data/projects.ts`, `src/scene/SceneCanvas.tsx`, `src/types/portfolio.ts`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Portaled `ProjectDrawer` to `document.body` to escape `#projects` `backdrop-filter` containing block; hid `NavRail` below `1560px` to prevent card overlap at `1440px`; removed internal `"pending confirmation"` copy from public UI without fabricating data; boosted `--color-ink-muted` to `#8592a8` for mobile/desktop contrast.
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed, 0 errors/warnings), `npm run build` (passed; `/` + 4 `/projects/[slug]` static routes), live browser QA re-check (5/5 PASS, 0 console errors, 0 failed asset requests).
+- **Outstanding issues:** Awaiting Amit's verified personal/project details (optional before first deploy; recommended before sharing publicly). Minor non-blocking note: schematic box padding on `/projects/[slug]` could tighten further once real project screenshots replace the SVGs.
+- **Next recommended task:** Phase 11 — Content plug-in & free Vercel Hobby deployment.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Milestone 5 (Phases 8 & 9)
+- **Tasks completed:** Contact, Footer & Motion Polish (M5).
+- **Files added/changed:** `src/components/sections/Contact.tsx`, `src/components/layout/{Footer,Header}.tsx`, `src/components/ui/ScrollProgressBar.tsx`, `src/scene/SceneDirector.tsx`, `src/scene/core/MonolithCore.tsx`, `src/app/{layout,page}.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Kept email button/row strictly conditional on `PROFILE.email`; used `next/link` for `/#section` navigation across `/` and `/projects/[slug]`; drove `ScrollProgressBar` via `requestAnimationFrame` + `scaleX` reading `scrollStore.progress` with zero React re-renders.
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed, 0 errors/warnings after replacing `<a>` with `Link`), `npm run build` (passed; `/` plus `/projects/{knowledgeos,connectify,devpilot,callnix}` statically prerendered).
+- **Outstanding issues:** Live browser visual QA across viewports and Amit's confirmed personal/project details remain for M6.
+- **Next recommended task:** Milestone 6 (Phases 10 & 11) — Testing, Visual QA, Optimization & Deployment.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Milestone 4 (Phase 7)
+- **Tasks completed:** Featured Project Experiences (M4).
+- **Files added/changed:** `src/lib/scrollStore.ts`, `src/scene/core/MonolithCore.tsx`, `src/scene/sculptures/ProjectSculptures.tsx`, `src/scene/SceneCanvas.tsx`, `src/components/projects/{ProjectSchematic,ProjectDrawer}.tsx`, `src/components/sections/Projects.tsx`, `src/app/projects/[slug]/page.tsx`, `src/app/page.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Reused the single R3F `<Canvas>` by morphing smoothly between `MonolithCore` and the selected project sculpture (avoiding dual-WebGL GPU overhead). Paired every 3D sculpture with a crisp 2D SVG architectural schematic for non-WebGL/mobile parity. Kept unverified repo/demo URLs `null` so zero broken or fabricated links ship.
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed, 0 errors/warnings), `npm run build` (passed; `/` plus `/projects/{knowledgeos,connectify,devpilot,callnix}` statically prerendered).
+- **Outstanding issues:** Exact GitHub/demo links, screenshots, engineering decisions, and contributions for the 4 projects remain pending confirmation from Amit. Live browser visual inspection pending M6.
+- **Next recommended task:** Milestone 5 (Phases 8 & 9) — Contact, Footer & Motion Polish.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Milestone 3 (Phases 5 & 6)
+- **Tasks completed:** About, Experience & Skills (M3).
+- **Files added/changed:** `src/lib/scrollStore.ts`, `src/scene/core/MonolithCore.tsx`, `src/components/sections/{About,Experience,Skills}.tsx`, `src/app/page.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Added per-slab `plateMaterials` and `scrollStore.highlightedLayer` so hovering/focusing/tapping architecture layers (`L1`–`L4`) or skill categories illuminates the matching 3D monolith slab without React re-renders. Used `AnimatePresence mode="popLayout"` + `layout={!reducedMotion}` for crisp category filtering.
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed, 0 errors/warnings), `npm run build` (passed; static prerender `/` and `/_not-found` succeeded).
+- **Outstanding issues:** Unverified profile/project details remain pending confirmation from Amit. Live browser visual inspection still pending.
+- **Next recommended task:** Milestone 4 (Phase 7) — Featured Project Experiences.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Milestone 2 (Phase 4)
+- **Tasks completed:** Hero, Intro & Core 3D Stage (M2).
+- **Files added/changed:** `src/hooks/{useWebGLSupport,useDeviceTier}.ts`, `src/scene/shaders/fresnelEdge.ts`, `src/scene/fallback/ArchitecturalFallback.tsx`, `src/scene/LightingRig.tsx`, `src/scene/core/{AmbientGrid,MonolithCore}.tsx`, `src/scene/{SceneDirector,SceneCanvas,SceneStageLoader}.tsx`, `src/components/intro/IntroCurtain.tsx`, `src/components/sections/Hero.tsx`, `src/app/page.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Procedural studio `<Environment>` + `<Lightformer>` reflections instead of external HDR; custom GLSL Fresnel/scanline materials instead of heavy postprocessing; React 19 Compiler-clean `useSyncExternalStore` intro gating, `state.camera` mutation inside `useFrame`, and shader uniform update via mesh material ref.
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed, 0 errors/warnings), `npm run build` (passed; static prerender `/` and `/_not-found` succeeded).
+- **Outstanding issues:** Browser visual inspection of the live WebGL render has not yet been run (pending Milestone 6 QA or user dev-server preview). Unverified profile/project details remain pending confirmation from Amit.
+- **Next recommended task:** Milestone 3 (Phases 5 & 6) — About, Experience & Skills.
+
+### 23 December 2026 — Google Antigravity (Gemini) — Phase 2 & Milestone 1
+- **Tasks completed:** Phase 2 (high-level reference overview, local audit, 3 concepts, design system, technical architecture, roadmap) + Phase 3 / M1 (Foundation & Global UI shell).
+- **Files changed/added:** `package.json`, `package-lock.json` (`@types/three`), `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/types/portfolio.ts`, `src/data/{profile,experience,skills,projects}.ts`, `src/lib/{utils,scrollStore,gsap}.ts`, `src/hooks/{useReducedMotion,useSectionSpy}.ts`, `src/components/ui/{Button,Eyebrow,Tag,SkipLink}.tsx`, `src/components/layout/{SmoothScrollProvider,Header,MobileDrawer,NavRail,Footer}.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Technical decisions:** Selected Concept A ("The System Core"); paired `Space Grotesk` + `Geist` + `Geist Mono`; added `@types/three`; implemented zero-rerender `scrollStore` and Lenis/GSAP sync; preserved Next.js 16 flags (`cacheComponents`, `partialPrefetching`).
+- **Verification performed:** `npx tsc --noEmit` (passed), `npm run lint` (passed), `npm run build` (passed; static prerender `/` and `/_not-found` succeeded). Note: `next build` required network access to fetch `Space Grotesk` from Google Fonts on first build.
+- **Outstanding issues:** Unverified profile/project details remain pending confirmation from Amit.
+- **Next recommended task:** Phase 4 / M2 — Hero, Intro & Core 3D Stage.
+
+---
+
+## 13. PROJECT SUCCESS CRITERIA
+
+The final portfolio must:
+
+- Clearly communicate Amit's professional identity.
+- Present verified professional information.
+- Showcase real engineering projects.
+- Have an original immersive 3D experience.
+- Include smooth and purposeful animations.
+- Provide intuitive navigation.
+- Work well on mobile and desktop.
+- Maintain strong performance.
+- Follow accessibility principles.
+- Build successfully for production.
+- Be maintainable by multiple AI coding agents.

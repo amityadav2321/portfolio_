@@ -1,0 +1,67 @@
+import type { SkillCategory } from "@/types/portfolio";
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: "languages",
+    index: "01",
+    title: "Languages",
+    description: "Strongly typed systems and full-stack programming languages.",
+    items: ["Java", "JavaScript (ES6+)", "TypeScript", "Python", "C++"],
+  },
+  {
+    id: "frontend",
+    index: "02",
+    title: "Frontend",
+    description: "Component architecture, state management, and responsive interfaces.",
+    items: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "HTML5", "CSS3"],
+  },
+  {
+    id: "backend",
+    index: "03",
+    title: "Backend & APIs",
+    description: "Service architecture, REST APIs, ORM persistence, and WebSockets.",
+    items: [
+      "Node.js",
+      "Express.js",
+      "Spring Boot",
+      "REST APIs",
+      "Hibernate",
+      "JPA",
+      "WebSocket",
+    ],
+  },
+  {
+    id: "databases",
+    index: "04",
+    title: "Databases",
+    description: "Relational schemas, document stores, and vector-ready persistence.",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Prisma ORM"],
+  },
+  {
+    id: "cloud-devops",
+    index: "05",
+    title: "Cloud & DevOps",
+    description: "Containerized builds, automated pipelines, and cloud hosting.",
+    items: ["AWS EC2", "Docker", "CI/CD", "GitHub Actions"],
+  },
+  {
+    id: "tools",
+    index: "06",
+    title: "Tools & Fundamentals",
+    description: "Real-time protocols, testing, developer tooling, and CS foundations.",
+    items: [
+      "Git",
+      "GitHub",
+      "Postman",
+      "Socket.IO",
+      "WebRTC",
+      "Jest",
+      "Cypress",
+      "DSA",
+      "OOP",
+      "DBMS",
+      "OS",
+      "Computer Networks",
+    ],
+  },
+];
