@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { CommandPalette } from "@/components/hud/CommandPalette";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScrollProvider>
           <ScrollProgressBar />
           <Header />
+          <CommandPalette />
           <main id="main-content" className="relative flex-1 focus:outline-none">
             {children}
           </main>

@@ -1,49 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PROFILE } from "@/data/profile";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { getGsap } from "@/lib/gsap";
+import { proceduralAudio } from "@/lib/proceduralAudio";
 
+/**
+ * CHAMBER 05 — THE OPEN HORIZON (Contact Finale)
+ * Serene unobstructed finale framing the glowing horizon portal and direct channels.
+ */
 export function Contact() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
   const github = PROFILE.social.find((s) => s.platform === "github");
   const linkedin = PROFILE.social.find((s) => s.platform === "linkedin");
-
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-
-    const { gsap } = getGsap();
-    const ctx = gsap.context(() => {
-      gsap.from("[data-contact-reveal]", {
-        y: 26,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
 
   const handleCopyEmail = async () => {
     if (!PROFILE.email) return;
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
+      proceduralAudio.playChime(659.25, 0.05);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
@@ -52,38 +31,38 @@ export function Contact() {
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t border-line bg-obsidian/70 py-28 backdrop-blur-[2px] sm:py-36"
+      className="relative flex min-h-svh flex-col justify-end py-28 sm:py-32"
     >
-      <div className="editorial-container grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-end">
-        {/* Left closing editorial CTA */}
+      {/* Subtle lower horizon fade only so the colossal twilight portal shines above */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]"
+        style={{
+          background:
+            "linear-gradient(0deg, rgba(6,10,18,0.88) 0%, rgba(6,10,18,0.46) 55%, rgba(6,10,18,0) 100%)",
+        }}
+      />
+
+      <div className="editorial-container relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <div data-contact-reveal>
-            <Eyebrow index="05" label="Contact" />
-          </div>
+          <Eyebrow index="05" label="Chamber — Open Horizon" />
 
           <h2
             id="contact-heading"
-            data-contact-reveal
-            className="font-display-tight mt-5 text-[clamp(2.35rem,5.4vw,4.75rem)] font-medium leading-[1.0] text-ink"
+            className="font-display-tight mt-5 text-[clamp(2.5rem,6vw,5.25rem)] font-medium leading-[0.98] text-ink"
+            style={{ textShadow: "0 10px 42px rgba(0,0,0,0.65)" }}
           >
             Let&apos;s build something dependable.
           </h2>
 
-          <p
-            data-contact-reveal
-            className="mt-6 max-w-xl text-base leading-[1.75] text-ink-secondary sm:text-lg"
-          >
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/85 sm:text-lg">
             Open to conversations on backend engineering, full-stack systems,
-            real-time applications, and software engineering opportunities.
+            real-time applications, and software engineering roles.
           </p>
 
-          <div
-            data-contact-reveal
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
+          <div className="mt-9 flex flex-wrap items-center gap-3.5">
             {linkedin ? (
               <ButtonLink href={linkedin.href} external variant="primary" size="lg">
                 <span>Connect on LinkedIn</span>
@@ -92,8 +71,14 @@ export function Contact() {
             ) : null}
 
             {github ? (
-              <ButtonLink href={github.href} external variant="secondary" size="lg">
-                <span>Explore GitHub</span>
+              <ButtonLink
+                href={github.href}
+                external
+                variant="secondary"
+                size="lg"
+                className="bg-obsidian/55 backdrop-blur-sm"
+              >
+                <span>GitHub</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
             ) : null}
@@ -102,7 +87,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex h-13 items-center gap-2 rounded-full border border-line-strong px-6 text-sm font-medium text-ink transition-colors hover:border-line-accent hover:bg-accent/10"
+                className="inline-flex h-13 items-center gap-2 rounded-full border border-line-strong bg-obsidian/55 px-6 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:border-line-accent hover:bg-accent/15"
               >
                 {copied ? (
                   <Check className="h-4 w-4 text-status-live" aria-hidden="true" />
@@ -115,21 +100,17 @@ export function Contact() {
           </div>
         </div>
 
-        {/* Right structured directory card */}
-        <div
-          data-contact-reveal
-          className="border border-line bg-obsidian/90 p-6 sm:p-8 lg:col-span-5"
-        >
-          <div className="flex items-center justify-between border-b border-line pb-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+        <div className="border-t border-line/80 bg-obsidian/55 p-6 backdrop-blur-md lg:col-span-5 lg:border lg:border-line">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-secondary">
               Direct Channels
             </span>
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-secondary">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-secondary">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-status-live"
                 aria-hidden="true"
               />
-              Verified
+              {PROFILE.location ?? "Active"}
             </span>
           </div>
 
@@ -140,13 +121,13 @@ export function Contact() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between py-4 transition-colors"
+                  className="group flex items-center justify-between py-3.5 transition-colors"
                 >
                   <div>
                     <span className="block text-sm font-medium text-ink group-hover:text-accent-bright">
                       {link.label}
                     </span>
-                    <span className="font-mono text-[11px] text-ink-muted">
+                    <span className="font-mono text-[11px] text-ink-secondary">
                       {link.handle}
                     </span>
                   </div>
@@ -162,13 +143,13 @@ export function Contact() {
               <li>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="group flex items-center justify-between py-4 transition-colors"
+                  className="group flex items-center justify-between py-3.5 transition-colors"
                 >
                   <div>
                     <span className="block text-sm font-medium text-ink group-hover:text-accent-bright">
                       Email
                     </span>
-                    <span className="font-mono text-[11px] text-ink-muted">
+                    <span className="font-mono text-[11px] text-ink-secondary">
                       {PROFILE.email}
                     </span>
                   </div>
@@ -178,14 +159,7 @@ export function Contact() {
                   />
                 </a>
               </li>
-            ) : (
-              <li className="py-4">
-                <span className="block text-xs leading-relaxed text-ink-secondary">
-                  Reach out directly via LinkedIn or GitHub for engineering
-                  inquiries and collaborations.
-                </span>
-              </li>
-            )}
+            ) : null}
           </ul>
         </div>
       </div>

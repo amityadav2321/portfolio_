@@ -46,12 +46,12 @@ export function MobileDrawer({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[70] flex flex-col bg-obsidian/96 backdrop-blur-lg md:hidden"
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[110] flex flex-col bg-obsidian/98 backdrop-blur-xl md:hidden"
         >
           <div className="editorial-container flex h-18 items-center justify-between border-b border-line">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-secondary">
-              Navigation
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-bright">
+              AMIT.EXE
             </span>
             <button
               type="button"
@@ -65,25 +65,18 @@ export function MobileDrawer({
 
           <nav
             aria-label="Mobile navigation"
-            className="editorial-container flex flex-1 flex-col justify-center gap-2 py-8"
+            className="editorial-container flex flex-1 flex-col justify-center py-6"
           >
-            {NAV_ITEMS.map((item, idx) => {
+            {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <motion.a
+                <a
                   key={item.id}
                   href={item.href}
                   onClick={onClose}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.28,
-                    delay: idx * 0.04,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
                   className={cn(
-                    "flex items-baseline justify-between border-b border-line py-4 transition-colors",
-                    isActive ? "text-ink" : "text-ink-secondary hover:text-ink"
+                    "flex items-baseline justify-between border-b border-line py-4 opacity-100 transition-colors",
+                    isActive ? "text-ink" : "text-ink/85 hover:text-ink"
                   )}
                 >
                   <span className="font-display text-3xl font-medium tracking-[-0.03em]">
@@ -97,7 +90,7 @@ export function MobileDrawer({
                   >
                     {item.index}
                   </span>
-                </motion.a>
+                </a>
               );
             })}
           </nav>

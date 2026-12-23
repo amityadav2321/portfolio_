@@ -13,34 +13,18 @@ export default function HomePage() {
     <div className="relative bg-obsidian">
       <IntroCurtain />
 
-      {/* Live procedural 3D System Core stage (with automatic SVG/CSS fallback) */}
+      {/* Live continuous 158m Infinite Architecture 3D world */}
       <SceneStageLoader />
-
-      {/* Subtle architectural coordinate grid layered softly over the background */}
-      <div
-        className="pointer-events-none fixed inset-0 z-[1] bg-architectural-grid opacity-30"
-        aria-hidden="true"
-      />
 
       <NavRail />
 
+      {/* Unobstructed editorial HUD sections gliding over the living chambers */}
       <div className="relative z-10">
-        {/* 00 — HERO */}
         <Hero />
-
-        {/* 01 — ABOUT */}
         <About />
-
-        {/* 02 — EXPERIENCE */}
         <Experience />
-
-        {/* 03 — SKILLS */}
         <Skills />
-
-        {/* 04 — PROJECTS */}
         <Projects />
-
-        {/* 05 — CONTACT */}
         <Contact />
       </div>
     </div>

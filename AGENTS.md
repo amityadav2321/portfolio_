@@ -441,22 +441,14 @@ Do not claim success before verifying the result.
 
 ## 13. CURRENT DEVELOPMENT RULE
 
-The project has completed its initial environment setup.
+Active Creative Direction (Approved 24 December 2026):
+**`AMIT.EXE — Infinite Architecture`**
 
-The current stage is creative planning and architecture.
+A monumental, unobstructed 158m architectural 3D megastructure (`AtriumCore` → `LayerTower` → `TimelineColonnade` → `SkillsAmphitheater` → 4 Living `ProjectChambers` → `HorizonBeacon`) with procedural honed-basalt/titanium PBR materials, `MirrorFloor` reflections, volumetric GLSL light shafts, edge-anchored editorial HUD overlays, optional procedural Web Audio API soundscape (OFF by default), and hidden `AMIT.EXE` Command Palette (`Ctrl+K`).
 
-Do not start major implementation until the creative direction and architecture have been reviewed and approved.
+Implementation of the upgrade is complete and builds cleanly (`tsc`, `eslint`, `next build` — 12/12 static routes).
 
-The initial planning session must:
-- Inspect all three reference websites.
-- Audit the existing project.
-- Present at least three original creative concepts.
-- Compare technical feasibility.
-- Recommend a final creative direction.
-- Propose architecture.
-- Create a milestone-based implementation plan.
-
-Wait for explicit user approval before implementing.
+Next step: Live visual QA & lighting/camera polish on desktop + mobile, optional verified URLs/dates/screenshots from Amit, then git push to redeploy on Vercel.
 
 ---
 

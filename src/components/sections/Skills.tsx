@@ -1,190 +1,159 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Tag } from "@/components/ui/Tag";
 import { SKILL_CATEGORIES } from "@/data/skills";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { getGsap } from "@/lib/gsap";
-import { setHighlightedLayer } from "@/lib/scrollStore";
+import { proceduralAudio } from "@/lib/proceduralAudio";
+import { setSkillCluster } from "@/lib/worldState";
 import { cn } from "@/lib/utils";
 
-const CATEGORY_TO_SLAB: Record<string, number> = {
-  languages: 2,
-  frontend: 0,
-  backend: 1,
-  databases: 3,
-  "cloud-devops": 3,
-  tools: 2,
-};
-
+/**
+ * CHAMBER 03 — SIGNAL MATRIX (Skills Amphitheater)
+ * Upper viewport stays wide open so the semicircular titanium blade hall rises
+ * dramatically behind the sleek lower-docked matrix strip.
+ */
 export function Skills() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reducedMotion = useReducedMotion();
-  const [selectedId, setSelectedId] = useState<string>("all");
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-
-    const { gsap } = getGsap();
-    const ctx = gsap.context(() => {
-      gsap.from("[data-skills-reveal]", {
-        y: 22,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.06,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  const handleCategoryFocus = (id: string) => {
-    const slab = CATEGORY_TO_SLAB[id];
-    setHighlightedLayer(slab ?? null);
-  };
-
-  const handleFilterClick = (id: string) => {
-    setSelectedId(id);
-    if (id === "all") {
-      setHighlightedLayer(null);
-    } else {
-      handleCategoryFocus(id);
+  const handleSelect = (idx: number | null) => {
+    setActiveIdx(idx);
+    setSkillCluster(idx);
+    if (idx !== null) {
+      proceduralAudio.playChime(330 + idx * 55, 0.04);
     }
   };
 
-  const visibleCategories =
-    selectedId === "all"
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((cat) => cat.id === selectedId);
+  const activeCategory =
+    activeIdx !== null ? SKILL_CATEGORIES[activeIdx] : null;
 
   return (
     <section
-      ref={sectionRef}
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative border-t border-line bg-obsidian/78 py-24 backdrop-blur-[2px] sm:py-32"
-      onMouseLeave={() => {
-        if (selectedId === "all") setHighlightedLayer(null);
-      }}
+      className="relative flex min-h-svh flex-col justify-between py-28 sm:py-32"
+      onMouseLeave={() => setSkillCluster(activeIdx)}
     >
-      <div className="editorial-container">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div data-skills-reveal>
-              <Eyebrow index="03" label="Skills" />
-            </div>
-            <h2
-              id="skills-heading"
-              data-skills-reveal
-              className="font-display-tight mt-5 text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.06] text-ink"
-            >
-              Technical Foundation
-            </h2>
-          </div>
+      {/* Top localized fade only so the blade amphitheater center shines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%]"
+        style={{
+          background:
+            "linear-gradient(0deg, rgba(4,6,11,0.86) 0%, rgba(4,6,11,0.38) 65%, rgba(4,6,11,0) 100%)",
+        }}
+      />
 
-          {/* Interactive category filter rail */}
-          <div
-            data-skills-reveal
-            role="tablist"
-            aria-label="Filter skills by category"
-            className="flex flex-wrap gap-1.5 lg:flex-nowrap"
+      <div className="editorial-container relative z-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <Eyebrow index="03" label="Chamber — Signal Matrix" />
+          <h2
+            id="skills-heading"
+            className="font-display-tight mt-4 text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.03] text-ink"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedId === "all"}
-              onClick={() => handleFilterClick("all")}
-              className={cn(
-                "relative whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors",
-                selectedId === "all"
-                  ? "border-line-accent bg-accent/12 text-ink"
-                  : "border-line text-ink-secondary hover:border-line-strong hover:text-ink"
-              )}
-            >
-              All
-            </button>
-            {SKILL_CATEGORIES.map((category) => {
-              const isSelected = selectedId === category.id;
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => handleFilterClick(category.id)}
-                  onMouseEnter={() => handleCategoryFocus(category.id)}
-                  className={cn(
-                    "relative whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors",
-                    isSelected
-                      ? "border-line-accent bg-accent/12 text-ink"
-                      : "border-line text-ink-secondary hover:border-line-strong hover:text-ink"
-                  )}
-                >
-                  {category.title}
-                </button>
-              );
-            })}
-          </div>
+            Technical Arsenal
+          </h2>
         </div>
 
+        {/* Single-row category selector that spotlights the matching 3D blade cluster */}
         <div
-          data-skills-reveal
-          className={cn(
-            "mt-12 grid gap-px border border-line bg-line",
-            visibleCategories.length === 1
-              ? "grid-cols-1"
-              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-          )}
+          role="tablist"
+          aria-label="Highlight skill cluster"
+          className="flex flex-wrap gap-1.5 lg:flex-nowrap"
         >
-          <AnimatePresence mode="popLayout">
-            {visibleCategories.map((category) => (
-              <motion.article
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeIdx === null}
+            onClick={() => handleSelect(null)}
+            className={cn(
+              "whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] backdrop-blur-sm transition-colors",
+              activeIdx === null
+                ? "border-line-accent bg-accent/18 text-ink"
+                : "border-line-strong bg-obsidian/55 text-ink-secondary hover:text-ink"
+            )}
+          >
+            All 6
+          </button>
+          {SKILL_CATEGORIES.map((cat, idx) => {
+            const isSelected = activeIdx === idx;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onMouseEnter={() => setSkillCluster(idx)}
+                onClick={() => handleSelect(isSelected ? null : idx)}
+                className={cn(
+                  "whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] backdrop-blur-sm transition-colors",
+                  isSelected
+                    ? "border-line-accent bg-accent/18 text-ink"
+                    : "border-line-strong bg-obsidian/55 text-ink-secondary hover:text-ink"
+                )}
+              >
+                {cat.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom sleek translucent stack strip exposing the 3D blade matrix above */}
+      <div className="editorial-container relative z-10 mt-auto pt-16">
+        {activeCategory ? (
+          <div className="border border-line-accent/60 bg-obsidian/72 p-6 backdrop-blur-md">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-display text-2xl font-medium text-ink">
+                <span className="mr-3 font-mono text-xs text-accent-bright">
+                  {activeCategory.index}
+                </span>
+                {activeCategory.title}
+              </h3>
+              <p className="text-sm text-ink-secondary">
+                {activeCategory.description}
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {activeCategory.items.map((skill) => (
+                <Tag key={skill} label={skill} tone="accent" />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-px border border-line bg-line/70 sm:grid-cols-2 lg:grid-cols-3">
+            {SKILL_CATEGORIES.map((category, idx) => (
+              <button
                 key={category.id}
-                layout={!reducedMotion}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                onMouseEnter={() => handleCategoryFocus(category.id)}
-                onFocus={() => handleCategoryFocus(category.id)}
-                className="group flex flex-col justify-between bg-obsidian/92 p-7 transition-colors hover:bg-graphite/95"
+                type="button"
+                onMouseEnter={() => setSkillCluster(idx)}
+                onMouseLeave={() => setSkillCluster(null)}
+                onClick={() => handleSelect(idx)}
+                className="flex flex-col items-start justify-between bg-obsidian/62 p-5 text-left backdrop-blur-sm transition-colors hover:bg-graphite/80"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.14em] text-accent-bright">
-                      {category.index}
-                    </span>
-                    <span
-                      className="h-px w-5 bg-line-strong transition-all duration-300 group-hover:w-8 group-hover:bg-accent"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="font-display mt-3 text-xl font-medium text-ink">
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-accent-bright">
+                    {category.index}
+                  </span>
+                  <h3 className="font-display mt-1.5 text-lg font-medium text-ink">
                     {category.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {category.description}
-                  </p>
                 </div>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {category.items.map((skill) => (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {category.items.slice(0, 6).map((skill) => (
                     <Tag key={skill} label={skill} />
                   ))}
+                  {category.items.length > 6 ? (
+                    <Tag
+                      label={`+${category.items.length - 6}`}
+                      tone="accent"
+                    />
+                  ) : null}
                 </div>
-              </motion.article>
+              </button>
             ))}
-          </AnimatePresence>
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

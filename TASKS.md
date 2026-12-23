@@ -348,10 +348,44 @@ Acceptance criteria:
 
 ---
 
+# PHASE 12 — `AMIT.EXE: INFINITE ARCHITECTURE` UPGRADE
+
+Status: IMPLEMENTED & BUILD-VERIFIED (Live visual QA paused for tomorrow)
+
+## Audit & Creative Direction
+- [x] Audited live deployed Vercel site (`https://portfolio-two-iota-cw15yl0qxt.vercel.app/`).
+- [x] Compared 3 creative directions (`Digital Universe`, `Developer's Laboratory`, `Infinite Architecture`).
+- [x] Selected & approved **Option 3 — `AMIT.EXE: Infinite Architecture`**.
+
+## Bug Fixes & Core Engine
+- [x] Debounced `useDeviceTier.ts` resize handler (fixes live WebGL resize stall).
+- [x] Fixed `MobileDrawer.tsx` fade bug (`Contact 05` full contrast).
+- [x] Removed washed-out mid-scroll GSAP heading fades.
+- [x] Built `worldState.ts` and zero-asset `proceduralAudio.ts` (OFF by default).
+- [x] Built procedural PBR `architecturalMaterials.ts` (honed basalt, brushed titanium, volumetric GLSL shafts, smoked Fresnel glass).
+- [x] Built `AtmosphereRig.tsx`, `MirrorFloor.tsx`, and 158m `CatmullRomCurve3` `WorldDirector.tsx`.
+
+## Chambers, Living Project Worlds & HUD
+- [x] Built 5 chambers: `AtriumCore`, `LayerTower` (5 click-to-fly strata), `TimelineColonnade` (`InstancedMesh`), `SkillsAmphitheater` (6 elevating clusters), `HorizonBeacon`.
+- [x] Built 4 living project chambers: `KnowledgeOSVault`, `DevPilotCity`, `ConnectifyHall`, `CallnixResonators`.
+- [x] Built `AudioToggle.tsx`, `CommandPalette.tsx` (`Ctrl+K`), gate-parting `IntroCurtain.tsx`, updated `Header.tsx`.
+- [x] Redesigned `Hero`, `About`, `Experience`, `Skills`, `Projects` (unobstructed edge HUD + `←`/`→` arrows), `Contact`, `page.tsx`, `layout.tsx`.
+- [x] Preserved all verified `src/data/*`, `ProjectDrawer.tsx`, `/projects/[slug]`, and SEO routes.
+- [x] Verified `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors/warnings), and `npm run build` (12/12 static pages).
+
+## Remaining (Tomorrow)
+- [ ] Complete live browser visual QA across desktop (`1440×900`), tablet, and mobile (`390×844`).
+- [ ] Apply any camera/lighting/contrast polish tweaks spotted during QA.
+- [ ] Optionally remove unused v1 scene files (`MonolithCore`, `AmbientGrid`, `SceneDirector`, `LightingRig`, `ProjectSculptures`) after approval.
+- [ ] Plug in optional exact URLs (project repos, live demos, LeetCode, Code360), Thoughtsketch dates/bullets, and screenshots.
+- [ ] Commit & push to GitHub to redeploy `https://portfolio-two-iota-cw15yl0qxt.vercel.app/`.
+
+---
+
 # CURRENT NEXT TASK
 
-Final Launch (Amit):
-1. Add verified personal details to `src/data/*` and screenshots to `public/projects/`.
-2. Commit and push to GitHub.
-3. Deploy free on Vercel Hobby following `DEPLOYMENT.md` (set `NEXT_PUBLIC_SITE_URL`).
-4. Verify the live URL on desktop and mobile.
+Resume tomorrow at **Phase 12 Live QA & Polish** on `http://localhost:3005`:
+1. Visually inspect all 6 chambers, 4 living project worlds, `Ctrl+K` Command Palette, `AudioToggle`, and fixed `MobileDrawer` (`Contact 05`) on desktop and mobile.
+2. Fine-tune camera framing, fog/lighting, and edge-HUD contrast where needed.
+3. Add any extra verified URLs/dates/screenshots Amit provides.
+4. Push to GitHub to redeploy Vercel (`https://portfolio-two-iota-cw15yl0qxt.vercel.app/`).
