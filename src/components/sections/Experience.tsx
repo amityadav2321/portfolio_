@@ -60,6 +60,24 @@ export function Experience() {
                 <p className="text-base leading-[1.78] text-ink/90">
                   {item.summary}
                 </p>
+
+                {item.highlights.length > 0 ? (
+                  <ul className="mt-5 space-y-2.5 border-t border-line/70 pt-5">
+                    {item.highlights.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary"
+                      >
+                        <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
                 {item.technologies.length > 0 ? (
                   <div className="mt-5 flex flex-wrap gap-2">
                     {item.technologies.map((tech) => (

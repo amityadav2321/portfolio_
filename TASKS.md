@@ -381,8 +381,11 @@ Status: COMPLETE & LIVE-QA VERIFIED (Ready to push to Vercel)
 - [x] Fixed orbital overlap (`122.3px` clearance each side at `1440×900`) and `ProjectDrawer` image `shrink-0` (`574×359px` HD preview verified live).
 
 ## Optional Final Launch Items
-- [ ] Optionally remove unused v1 scene files (`MonolithCore`, `AmbientGrid`, `SceneDirector`, `LightingRig`, `ProjectSculptures`) after approval.
-- [ ] Plug in optional exact URLs (project repos, live demos, LeetCode, Code360), Thoughtsketch dates/bullets, and screenshots.
+- [x] Plug in verified project GitHub/Live URLs (`KnowledgeOS`, `devPilot`, `callnix`, `Connectify-Frontend`, `Connectify-Backend`, `callnix.vercel.app`, `getconnectify.vercel.app`) + `LeetCode` & `Code360`.
+- [x] Built interactive Floating Certificate Gallery inside `#achievements` — **ALL 15 real official certificate images** rendered from Amit's PDFs & JPGs (`public/certificates/*.jpg`, HTTP `200` verified live, portrait `3:4` Lightbox, multi-path GPU drift, pause/grid/filter toggles, corrected IITB C++/Python scores).
+- [x] Added temporary `public/resume.pdf` (`51,378` bytes) with download actions in `Hero`, `Contact` (`Direct Channels`), and `CommandPalette` (`Ctrl+K`).
+- [ ] Plug in optional `Thoughtsketch` dates/bullets (or overwrite `public/resume.pdf` with a newer version later).
+- [ ] Optionally remove unused legacy `.png` extracts / v1 scene files after approval.
 - [ ] Commit & push to GitHub to redeploy `https://portfolio-two-iota-cw15yl0qxt.vercel.app/`.
 
 ---

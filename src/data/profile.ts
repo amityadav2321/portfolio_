@@ -19,14 +19,14 @@ export const PROFILE: ProfileData = {
   tagline:
     "I build scalable applications and turn complex ideas into practical software.",
   summary:
-    "Computer Engineering student (9.40/10 CGPA, 280+ DSA problems solved on LeetCode and Code360) and Software Engineer Intern at Thoughtsketch Technologies. I build full-stack web applications and backend systems with Java, Spring Boot, Node.js, React, Next.js, relational and document databases, Docker, and real-time protocols.",
+    "I am Amit Yadav, a Computer Engineering student (9.40/10 CGPA, 280+ DSA problems solved on LeetCode and Code360) and Software Engineer Intern at Thoughtsketch Technologies. My primary strength is building end-to-end full-stack applications with the MERN stack (MongoDB, Express.js, React.js, Node.js), followed by robust backend engineering in Java and Spring Boot — backed by PostgreSQL, Docker, AWS EC2, CI/CD, and real-time systems using Socket.IO and WebRTC.",
   focusAreas: [
-    "Full-Stack Application Development",
-    "Backend Engineering & REST APIs",
-    "Database Design & ORM Modeling",
-    "Authentication & Role-Based Access",
-    "Real-Time Apps (WebRTC & Socket.IO)",
-    "Docker, CI/CD & Cloud Deployment",
+    "MERN Stack Full-Stack Engineering",
+    "Java & Spring Boot Backend Systems",
+    "REST APIs, JWT Auth & RBAC",
+    "MongoDB, PostgreSQL & pgvector",
+    "Docker, AWS EC2 & GitHub Actions CI/CD",
+    "Real-Time Apps (Socket.IO & WebRTC)",
   ],
   email: "itsamityadav2307@gmail.com",
   location: "Pune, India",
@@ -44,12 +44,24 @@ export const PROFILE: ProfileData = {
       handle: "linkedin.com/in/amit-yadav-23",
       platform: "linkedin",
     },
+    {
+      label: "LeetCode",
+      href: "https://leetcode.com/u/amit2123_/",
+      handle: "leetcode.com/u/amit2123_",
+      platform: "leetcode",
+    },
+    {
+      label: "Code360",
+      href: "https://www.naukri.com/code360/profile/cbcdbe26-87aa-4aaa-91db-3a30be976e04",
+      handle: "naukri.com/code360",
+      platform: "code360",
+    },
   ],
 };
 
 export const PROFILE_METRICS = [
+  { label: "Core Stack", value: "MERN", detail: "+ Spring Boot & Docker" },
   { label: "CGPA", value: "9.40 / 10", detail: "6th Sem SGPA: 9.71" },
   { label: "DSA Solved", value: "280+", detail: "LeetCode & Code360" },
   { label: "Location", value: "Pune, IN", detail: "B.Tech Expected 2027" },
-  { label: "Recognition", value: "Cummins", detail: "Scholarship 2025–2027" },
 ];

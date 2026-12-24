@@ -38,17 +38,18 @@ export function MobileDrawer({
   return (
     <AnimatePresence>
       {open ? (
-        <motion.div
-          id="mobile-navigation"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[110] flex flex-col bg-obsidian/98 backdrop-blur-xl md:hidden"
-        >
+          <motion.div
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            data-lenis-prevent
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[110] flex flex-col overflow-y-auto overscroll-contain bg-obsidian/98 backdrop-blur-xl md:hidden"
+          >
           <div className="editorial-container flex h-18 items-center justify-between border-b border-line">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-bright">
               AMIT.EXE

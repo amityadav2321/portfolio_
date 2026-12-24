@@ -134,6 +134,85 @@ body {
   animation-play-state: paused;
 }
 
+/* Multi-path organic drift animations for floating Certificate Gallery */
+@keyframes certDriftA {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(var(--cert-rot, 0deg)); }
+  25% { transform: translate3d(18px, -16px, 0) rotate(calc(var(--cert-rot, 0deg) + 2deg)); }
+  50% { transform: translate3d(-10px, -28px, 0) rotate(calc(var(--cert-rot, 0deg) - 1.5deg)); }
+  75% { transform: translate3d(-20px, -8px, 0) rotate(calc(var(--cert-rot, 0deg) + 1deg)); }
+}
+
+@keyframes certDriftB {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(var(--cert-rot, 0deg)); }
+  30% { transform: translate3d(-22px, 14px, 0) rotate(calc(var(--cert-rot, 0deg) - 2.2deg)); }
+  65% { transform: translate3d(16px, 22px, 0) rotate(calc(var(--cert-rot, 0deg) + 1.8deg)); }
+}
+
+@keyframes certDriftC {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(var(--cert-rot, 0deg)); }
+  25% { transform: translate3d(14px, 18px, 0) rotate(calc(var(--cert-rot, 0deg) + 1.6deg)); }
+  55% { transform: translate3d(24px, -12px, 0) rotate(calc(var(--cert-rot, 0deg) - 2deg)); }
+  80% { transform: translate3d(-12px, -16px, 0) rotate(calc(var(--cert-rot, 0deg) + 1.2deg)); }
+}
+
+@keyframes certDriftD {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(var(--cert-rot, 0deg)); }
+  33% { transform: translate3d(-16px, -20px, 0) rotate(calc(var(--cert-rot, 0deg) + 2.4deg)); }
+  66% { transform: translate3d(18px, -10px, 0) rotate(calc(var(--cert-rot, 0deg) - 1.8deg)); }
+}
+
+.cert-drift-0 { animation: certDriftA var(--cert-dur, 14s) ease-in-out var(--cert-delay, 0s) infinite; }
+.cert-drift-1 { animation: certDriftB var(--cert-dur, 16s) ease-in-out var(--cert-delay, 0s) infinite; }
+.cert-drift-2 { animation: certDriftC var(--cert-dur, 18s) ease-in-out var(--cert-delay, 0s) infinite; }
+.cert-drift-3 { animation: certDriftD var(--cert-dur, 15s) ease-in-out var(--cert-delay, 0s) infinite; }
+
+.cert-arena-paused .cert-drift-0,
+.cert-arena-paused .cert-drift-1,
+.cert-arena-paused .cert-drift-2,
+.cert-arena-paused .cert-drift-3 {
+  animation-play-state: paused;
+}
+
+.cert-card-wrap:hover,
+.cert-card-wrap:focus-visible {
+  animation-play-state: paused !important;
+  z-index: 40 !important;
+}
+
+/* Smooth opposing infinite tech ticker for Technical Arsenal */
+@keyframes skillMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes skillMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-skill-marquee-left {
+  animation: skillMarqueeLeft 34s linear infinite;
+}
+
+.animate-skill-marquee-right {
+  animation: skillMarqueeRight 38s linear infinite;
+}
+
+.skill-marquee-wrap:hover .animate-skill-marquee-left,
+.skill-marquee-wrap:hover .animate-skill-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Subtle horizontal shimmer sweep on focused skill cards */
+@keyframes skillScan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.animate-skill-scan {
+  animation: skillScan 3.2s ease-in-out infinite;
+}
+
 /* Fluid reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   html {

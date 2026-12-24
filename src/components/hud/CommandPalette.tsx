@@ -106,6 +106,19 @@ export function CommandPalette() {
           `ACCESS GRANTED. Reach out: ${PROFILE.email ?? "LinkedIn"} · linkedin.com/in/amit-yadav-23/`,
       },
       {
+        id: "resume",
+        label: "Download Resume (PDF)",
+        hint: "PDF",
+        keywords: "resume cv pdf download",
+        action: () => {
+          const link = document.createElement("a");
+          link.href = "/resume.pdf";
+          link.download = "Amit_Yadav_Resume.pdf";
+          link.click();
+          close();
+        },
+      },
+      {
         id: "email",
         label: "Copy email address",
         hint: "CLIPBOARD",
@@ -148,6 +161,30 @@ export function CommandPalette() {
         action: () => {
           window.open(
             "https://www.linkedin.com/in/amit-yadav-23/",
+            "_blank",
+            "noopener,noreferrer"
+          );
+          close();
+        },
+      },
+      {
+        id: "leetcode",
+        label: "Open LeetCode",
+        hint: "DSA · 280+",
+        keywords: "leetcode dsa coding algorithms problems",
+        action: () => {
+          window.open("https://leetcode.com/u/amit2123_/", "_blank", "noopener,noreferrer");
+          close();
+        },
+      },
+      {
+        id: "code360",
+        label: "Open Naukri Code360",
+        hint: "DSA",
+        keywords: "code360 naukri coding ninjas dsa",
+        action: () => {
+          window.open(
+            "https://www.naukri.com/code360/profile/cbcdbe26-87aa-4aaa-91db-3a30be976e04",
             "_blank",
             "noopener,noreferrer"
           );
@@ -233,7 +270,7 @@ export function CommandPalette() {
             ) : null}
 
             {/* Results */}
-            <ul className="max-h-72 divide-y divide-line overflow-y-auto">
+            <ul data-lenis-prevent className="max-h-72 divide-y divide-line overflow-y-auto overscroll-contain">
               {filtered.map((item) => (
                 <li key={item.id}>
                   <button

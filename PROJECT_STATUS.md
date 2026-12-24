@@ -396,6 +396,51 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 25 December 2026 — Google Antigravity (Gemini) — Wired Resume PDF Download (`/resume.pdf`)
+- **Tasks completed:** Copied Amit's latest uploaded resume (`51,378` bytes) to `public/resume.pdf` as a temporary drop-in (easy to swap later by overwriting `public/resume.pdf`). Added direct download actions in `src/components/sections/Hero.tsx` (`Resume` button), `src/components/sections/Contact.tsx` (`Resume (PDF)` row in `Direct Channels`), and `src/components/hud/CommandPalette.tsx` (`Download Resume (PDF)` quick-jump command).
+- **Files added/changed:** `public/resume.pdf`, `src/components/sections/{Hero,Contact}.tsx`, `src/components/hud/CommandPalette.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Production preview server restarted on `http://localhost:3005`.
+
+### 24 December 2026 — Google Antigravity (Gemini) — Upgraded `01 Chamber — Architecture` (`About.tsx`)
+- **Tasks completed:** Rewrote `PROFILE.summary` and `focusAreas` in `src/data/profile.ts` to lead with **MERN stack**, then **Java & Spring Boot**, then **Docker, AWS EC2, PostgreSQL, CI/CD, Socket.IO & WebRTC**. Removed `Recognition / Cummins` from About snapshot metrics (replaced with `Core Stack: MERN + Spring Boot & Docker`; Cummins remains in `#achievements`). Added animated priority pillar cards with hover laser shimmer, staggered `motion` reveals, metric top-bar hover sweeps, and spring-sliding `layoutId="about-layer-indicator"` on the interactive 5-layer 3D tower controls.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages). Server restarted at `http://localhost:3005`.
+
+### 24 December 2026 — Google Antigravity (Gemini) — Animated `Technical Arsenal` (`Skills.tsx`)
+- **Tasks completed:** Upgraded `src/components/sections/Skills.tsx` (+ CSS keyframes in `src/app/globals.css`) to match `EngineeringMindset`, `Projects`, and `CertificateGallery`: opposing dual-row infinite tech ticker (hover pauses, reduced-motion safe), spring sliding `layoutId` tab pill synced to 3D `SkillsAmphitheater` clusters, 6 animated signal cards with cycling blue/cyan/violet tones, hover laser scan sweep, expanding hairline signal bar, and interactive orbiting SVG constellation view when focusing a single cluster (zero fake `%` bars).
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages). Server restarted at `http://localhost:3005`.
+
+### 24 December 2026 — Google Antigravity (Gemini) — Interactive Request Lifecycle Flow (`EngineeringMindset`)
+- **Tasks completed:** Upgraded `src/components/sections/EngineeringMindset.tsx` into a true end-to-end animated request/system workflow: rounded architectural node cards (`01 Client/UI → 02 Frontend → 03 API Gateway ↔ Auth & RBAC Guard → 04 Backend Service → 05A Database / 05B Services & RT`), smooth Bezier arrows with directional arrowheads and glowing traveling packets, dashed `JSON / SSE / Live Response → UI Update` return loop, `06 Infrastructure & Delivery` rail, auto-playing `Trace Flow` / `Pause Trace` mode, and a connected 6-step workflow strip linked bi-directionally to the diagram.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages). Server restarted at `http://localhost:3005`.
+
+### 24 December 2026 — Google Antigravity (Gemini) — Fixed `ProjectDrawer` & Modal Wheel Scrolling Under Lenis
+- **Root cause:** Lenis smooth scroll intercepted wheel/touch events inside `ProjectDrawer` because it lacked `data-lenis-prevent`.
+- **Files updated:** Added `data-lenis-prevent` + `overscroll-contain` (plus viewport height caps) to `src/components/projects/ProjectDrawer.tsx`, `src/components/hud/CommandPalette.tsx`, `src/components/achievements/CertificateGallery.tsx`, and `src/components/layout/MobileDrawer.tsx`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages), real mouse-wheel QA test on `http://localhost:3005` (`DevPilot` drawer `scrollTop`: `0px → 500px → 731.2px`, background `window.scrollY`: **`0px` change**, `Open Full Case Study` & `GitHub` reachable, `0` console errors).
+
+### 24 December 2026 — Google Antigravity (Gemini) — Mobile-Only 4-Certificate Cap + Load More
+- **Tasks completed:** Updated `src/components/achievements/CertificateGallery.tsx` so mobile (`< 640px` / below `sm:`) initially displays only the 4 priority certificates (`KnowledgeOS Copyright`, `100xDevs Full Stack`, `IIT Bombay Advanced C++`, `IIT Bombay Python 3.4.3`) with a **`Load More Certificates (+11)`** / **`Show Less`** toggle. Tablet (`>= 640px`) and laptop/desktop (`>= 1024px`) continue showing all 15 immediately with no Load More button.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages). Server restarted at `http://localhost:3005`.
+
+### 24 December 2026 — Google Antigravity (Gemini) — All 15 Real Certificate PDF Renders Live
+- **Tasks completed:** Rendered all 13 uploaded PDF certificates natively in sandbox via WinRT `Windows.Data.Pdf.PdfDocument` (`LoadFromStreamAsync`) → optimized JPEGs (`80–245KB` each; portrait copyright scan `921KB`) in `public/certificates/`, wired all 15 real certificate images into `src/data/credentials.ts`, and added portrait `aspect-[3/4]` handling for `KnowledgeOS Copyright Certificate` in `CertificateGallery.tsx` Lightbox.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages), live browser QA at `1440×900` & `390×844` — **15/15 real `<img>` certificates HTTP `200`**, `0` console errors, `0` broken images, ~84px bottom clearance, crisp Lightbox (`KnowledgeOS Copyright`, `Cummins`, `Sustainable Happiness`), `Escape` close, zero mobile overflow. Server live at `http://localhost:3005`.
+- **Privacy note flagged to Amit:** Original `knowledgeos-copyright.jpg` scan includes residential/PG street addresses of authors/co-owners; offered to redact just the address column before pushing publicly.
+
+### 24 December 2026 — Google Antigravity (Gemini) — Floating Certificate Gallery (15 Verified Credentials)
+- **Tasks completed:**
+  - Saved Amit's 2 original certificate scans (`public/certificates/{100xdevs-fullstack,cummins-scholarship}.jpg`).
+  - Added all 15 verified credentials (`KnowledgeOS Copyright LD-20260201462`, `Cummins Scholarship`, `100xDevs 0–100 Full Stack`, `NPTEL Sustainable Happiness 99% Top 1%`, `KnowledgeGate Complete Java 96%`, `IIT Bombay Advanced C++ 95%`, `IIT Bombay Python 3.4.3 90%`, `NPTEL Soft Skills 82%`, `NPTEL Effective Writing 81%`, `Infosys Springboard Data Science`, and 5 `MongoDB University` certificates) in `src/data/credentials.ts` — correcting the swapped Python/C++ scores against the actual official PDFs and **excluding all private home/PG street addresses**.
+  - Built `src/components/achievements/CertificateGallery.tsx` with 4 organic GPU drift paths (`certDriftA`–`D` in `globals.css`), hover-to-pause & zoom (`FOCUS ↗`), `Pause / Resume Drift`, `Float / Grid View` toggle, category filter pills (`All`, `Featured`, `NPTEL`, `IIT Bombay`, `MongoDB`), and portaled full-focus Lightbox (`←`/`→`/`Escape`).
+  - Integrated into `src/components/sections/Achievements.tsx`.
+- **Verification performed:** Live QA across desktop (`1440×900`) & mobile (`390×844`) — `0` console errors, `0` failed requests, both real JPG scans HTTP `200`, all 15 drifting cards + controls + Lightbox + zero private addresses verified; applied taller `h-[760px]` arena + `205px` cards + dark `#060912` `priority` Lightbox backing; rebuilt cleanly (`tsc`, `eslint`, `next build` — `12/12` static pages). Server restarted at `http://localhost:3005`.
+
+### 24 December 2026 — Google Antigravity (Gemini) — Verified Project & Coding Profile URLs Integrated
+- **Tasks completed:** Wired all 9 verified outbound URLs from Amit (`KnowledgeOS`, `devPilot`, `callnix`, `Connectify-Frontend`, `Connectify-Backend`, `https://callnix.vercel.app/`, `https://getconnectify.vercel.app/`, `LeetCode`, `Naukri Code360`), added optional `githubBackendUrl` support for dual-repo projects (`Frontend Repo` / `Backend Repo`), added LeetCode/Code360 to `CommandPalette`, and changed `ProjectDrawer` preview aspect ratio from `16/10` → `16/9` to eliminate edge cropping.
+- **Files updated:** `src/types/portfolio.ts`, `src/data/{projects,profile}.ts`, `src/components/projects/ProjectDrawer.tsx`, `src/app/projects/[slug]/page.tsx`, `src/components/hud/CommandPalette.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated cleanly).
+- **Remaining optional items:** `Thoughtsketch Technologies` dates/responsibilities, optional `public/resume.pdf` download button, optional `opengraph-image.tsx`, and approval to remove unused legacy `.png` / v1 scene files.
+
 ### 24 December 2026 — Google Antigravity (Gemini) — Dynamic Floating Projects Gallery + HD Images + `AMIT.EXE` Polish
 - **Tasks completed:**
   - Replaced extracted preview PNGs with Amit's 4 crisp HD 16:9 images (`public/projects/{knowledgeos,devpilot,connectify,callnix}.jpg`) wired via `next/image` across the gallery, `ProjectDrawer`, and `/projects/[slug]`.

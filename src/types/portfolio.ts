@@ -19,7 +19,7 @@ export interface SocialLink {
   label: string;
   href: string;
   handle: string;
-  platform: "github" | "linkedin" | "email" | "portfolio";
+  platform: "github" | "linkedin" | "leetcode" | "code360" | "email" | "portfolio";
 }
 
 export interface ProfileData {
@@ -79,6 +79,7 @@ export interface ProjectItem {
   engineeringDecisions: string[];
   stack: string[];
   githubUrl: string | null;
+  githubBackendUrl?: string | null;
   liveUrl: string | null;
   imageUrl: string | null;
   accentLabel: string;

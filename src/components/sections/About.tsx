@@ -1,50 +1,89 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PROFILE, PROFILE_METRICS } from "@/data/profile";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { setHighlightedLayer } from "@/lib/scrollStore";
 import { cn } from "@/lib/utils";
+
+const STACK_PILLARS = [
+  {
+    tier: "PRIMARY",
+    label: "MERN Stack",
+    detail: "MongoDB · Express.js · React.js · Node.js",
+    dot: "bg-accent-bright",
+    text: "text-accent-bright",
+    border: "border-blue-400/40",
+    bg: "bg-blue-500/10",
+  },
+  {
+    tier: "BACKEND",
+    label: "Java & Spring Boot",
+    detail: "Spring AI · REST APIs · Hibernate · JPA",
+    dot: "bg-accent-violet",
+    text: "text-accent-violet",
+    border: "border-indigo-400/40",
+    bg: "bg-indigo-500/10",
+  },
+  {
+    tier: "INFRA & RT",
+    label: "Docker & Cloud",
+    detail: "AWS EC2 · CI/CD · PostgreSQL · WebRTC · Socket.IO",
+    dot: "bg-cyan-400",
+    text: "text-cyan-300",
+    border: "border-cyan-400/40",
+    bg: "bg-cyan-500/10",
+  },
+];
 
 const ARCHITECTURE_LAYERS = [
   {
     index: "L1",
     slab: 0,
     title: "Interface Plane",
-    detail: "React, Next.js, TypeScript, Tailwind CSS & interactive WebGL.",
+    detail: "React.js, Next.js, Redux Toolkit, TypeScript & Tailwind CSS.",
+    dot: "bg-accent-bright",
   },
   {
     index: "L2",
     slab: 1,
     title: "API Gateway",
-    detail: "REST APIs, JWT auth, RBAC policies & WebSocket/SSE streams.",
+    detail: "REST APIs, JWT auth, RBAC policies & WebSocket / SSE streams.",
+    dot: "bg-accent-violet",
   },
   {
     index: "L3",
     slab: 2,
     title: "Service Core",
-    detail: "Node.js, Express, Spring Boot, Socket.IO & WebRTC signaling.",
+    detail: "Node.js & Express.js (MERN), Spring Boot (Java), Socket.IO & WebRTC.",
+    dot: "bg-accent-bright",
   },
   {
     index: "L4",
     slab: 3,
     title: "Data Layer",
-    detail: "PostgreSQL, pgvector, MySQL, MongoDB, Hibernate & Prisma.",
+    detail: "MongoDB, PostgreSQL, pgvector, MySQL, Prisma & Hibernate.",
+    dot: "bg-cyan-400",
   },
   {
     index: "L5",
     slab: 4,
     title: "Deployment Infra",
-    detail: "AWS EC2, Docker containers, CI/CD & GitHub Actions.",
+    detail: "Docker containers, AWS EC2, CI/CD & GitHub Actions.",
+    dot: "bg-accent-violet",
   },
 ];
 
 /**
  * CHAMBER 01 — UNOBSTRUCTED ABOUT & INTERACTIVE 5-LAYER TOWER
- * Left-edge editorial HUD leaves the colossal floating Layer Tower exposed on the right.
+ * Left-edge editorial HUD highlights MERN first, then Spring Boot, Docker & Cloud
+ * while leaving the colossal floating 3D Layer Tower exposed on the right.
  */
 export function About() {
+  const reducedMotion = useReducedMotion();
   const [pinnedLayer, setPinnedLayer] = useState<number | null>(null);
   const [hoveredLayer, setHoveredLayer] = useState<number | null>(null);
   const activeLayer = hoveredLayer ?? pinnedLayer;
@@ -65,7 +104,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative flex min-h-svh flex-col justify-center py-28 sm:py-36"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden py-28 sm:py-36"
     >
       {/* Subtle left-side scrim only so the 5-layer 3D tower stays vivid */}
       <div
@@ -73,50 +112,127 @@ export function About() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(4,6,11,0.82) 0%, rgba(4,6,11,0.52) 42%, rgba(4,6,11,0.0) 76%)",
+            "linear-gradient(90deg, rgba(3,5,10,0.88) 0%, rgba(3,5,10,0.6) 46%, rgba(3,5,10,0.0) 80%)",
         }}
       />
 
       <div className="editorial-container relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <Eyebrow index="01" label="Chamber — Architecture" />
-          <h2
-            id="about-heading"
-            className="font-display-tight mt-4 text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.03] text-ink"
+          <motion.div
+            initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           >
-            Systems first. Interfaces sharp.
-          </h2>
+            <Eyebrow index="01" label="Chamber — Architecture" />
+            <h2
+              id="about-heading"
+              className="font-display-tight mt-4 text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.03] text-ink"
+            >
+              Systems first. Interfaces sharp.
+            </h2>
 
-          <p className="mt-5 max-w-xl text-sm leading-[1.78] text-ink/85 sm:text-base">
-            {PROFILE.summary}
-          </p>
+            <p className="mt-5 max-w-xl text-sm leading-[1.78] text-ink/90 sm:text-base">
+              {PROFILE.summary}
+            </p>
+          </motion.div>
 
-          {/* Compact verified snapshot strip */}
-          <dl className="mt-8 grid grid-cols-2 gap-px border border-line bg-line/80 backdrop-blur-sm sm:grid-cols-4">
-            {PROFILE_METRICS.map((metric) => (
-              <div key={metric.label} className="bg-obsidian/70 px-3.5 py-3">
+          {/* Animated Core Stack Priority Pillars: MERN -> Spring Boot -> Docker & Cloud */}
+          <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {STACK_PILLARS.map((pillar, idx) => (
+              <motion.div
+                key={pillar.label}
+                initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.38,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={reducedMotion ? undefined : { y: -3 }}
+                className={cn(
+                  "group relative overflow-hidden rounded-[6px] border p-3.5 backdrop-blur-md",
+                  pillar.border,
+                  pillar.bg
+                )}
+              >
+                {!reducedMotion ? (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] w-1/2 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-hover:animate-skill-scan"
+                  />
+                ) : null}
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={cn("h-1.5 w-1.5 rounded-full", pillar.dot)}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={cn(
+                      "font-mono text-[9px] uppercase tracking-[0.16em]",
+                      pillar.text
+                    )}
+                  >
+                    {pillar.tier}
+                  </span>
+                </div>
+                <p className="font-display mt-1.5 text-sm font-medium text-white">
+                  {pillar.label}
+                </p>
+                <p className="mt-1 text-[10.5px] leading-snug text-ink-secondary">
+                  {pillar.detail}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Compact verified snapshot strip (Recognition / Cummins removed) */}
+          <dl className="mt-6 grid grid-cols-2 gap-px border border-line bg-line/80 backdrop-blur-sm sm:grid-cols-4">
+            {PROFILE_METRICS.map((metric, idx) => (
+              <motion.div
+                key={metric.label}
+                initial={reducedMotion ? undefined : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.35,
+                  delay: 0.1 + idx * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative overflow-hidden bg-obsidian/74 px-3.5 py-3 transition-colors hover:bg-graphite/90"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent-bright transition-transform duration-300 group-hover:scale-x-100"
+                />
                 <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-muted">
                   {metric.label}
                 </dt>
                 <dd className="font-display mt-1 text-base font-medium text-ink">
                   {metric.value}
                 </dd>
-              </div>
+                <dd className="mt-0.5 text-[10px] text-ink-secondary">
+                  {metric.detail}
+                </dd>
+              </motion.div>
             ))}
           </dl>
 
-          {/* Interactive 5-Layer Tower controls — click to fly camera into that stratum */}
-          <div className="mt-8" onMouseLeave={() => handleHover(null)}>
-            <div className="mb-3 flex items-center justify-between">
+          {/* Interactive 5-Layer Tower controls — hover or click to fly the 3D camera */}
+          <div className="mt-7" onMouseLeave={() => handleHover(null)}>
+            <div className="mb-2.5 flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-secondary">
-                Click any stratum to fly the camera
+                Hover or click a stratum to fly the 3D tower
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-bright">
-                {activeLayer !== null ? ARCHITECTURE_LAYERS[activeLayer]?.index : "ALL 5"}
+                {activeLayer !== null
+                  ? ARCHITECTURE_LAYERS[activeLayer]?.index
+                  : "ALL 5"}
               </span>
             </div>
 
-            <div className="divide-y divide-line border border-line bg-obsidian/62 backdrop-blur-sm">
+            <div className="divide-y divide-line overflow-hidden rounded-[6px] border border-line bg-obsidian/66 backdrop-blur-md">
               {ARCHITECTURE_LAYERS.map((layer) => {
                 const isActive = activeLayer === layer.slab;
                 const isPinned = pinnedLayer === layer.slab;
@@ -130,21 +246,31 @@ export function About() {
                     onBlur={() => handleHover(null)}
                     onClick={() => handleTogglePin(layer.slab)}
                     className={cn(
-                      "flex w-full items-center justify-between gap-4 px-4 py-3 text-left transition-colors",
+                      "group relative flex w-full items-center justify-between gap-4 px-4 py-3 text-left transition-colors",
                       isActive ? "bg-accent/14" : "hover:bg-white/[0.04]"
                     )}
                   >
+                    {/* Spring sliding left indicator rail */}
+                    {isActive ? (
+                      <motion.span
+                        layoutId="about-layer-indicator"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-y-0 left-0 w-[2.5px] bg-accent-bright shadow-[0_0_12px_rgba(100,165,255,0.9)]"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+
                     <div className="flex items-baseline gap-3.5">
                       <span
                         className={cn(
-                          "font-mono text-[11px] tracking-[0.12em]",
+                          "font-mono text-[11px] tracking-[0.12em] transition-colors",
                           isActive ? "text-accent-bright" : "text-ink-muted"
                         )}
                       >
                         {layer.index}
                       </span>
                       <div>
-                        <span className="block font-display text-sm font-medium text-ink">
+                        <span className="block font-display text-sm font-medium text-ink transition-transform duration-200 group-hover:translate-x-0.5">
                           {layer.title}
                         </span>
                         <span className="hidden text-xs text-ink-secondary sm:block">
@@ -152,10 +278,13 @@ export function About() {
                         </span>
                       </div>
                     </div>
+
                     <span
                       className={cn(
-                        "h-1.5 w-1.5 shrink-0 rounded-full transition-colors",
-                        isActive ? "bg-accent-bright" : "bg-line-strong"
+                        "h-2 w-2 shrink-0 rounded-full transition-all duration-200",
+                        isActive
+                          ? cn(layer.dot, "scale-125 shadow-[0_0_10px_currentColor]")
+                          : "bg-line-strong"
                       )}
                       aria-hidden="true"
                     />

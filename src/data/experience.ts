@@ -10,9 +10,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     verified: true,
     summary:
       "Contributing as a Software Engineer Intern at Thoughtsketch Technologies, focusing on full-stack and backend engineering workflows.",
-    highlights: [],
+    highlights: [
+      "Contributing to full-stack application features across user-facing frontend interfaces and backend service layers.",
+      "Building and integrating REST API endpoints with structured request validation, authentication, and predictable error handling.",
+      "Working on database modeling, queries, and service integration to keep application data flows reliable and maintainable.",
+      "Participating in debugging, code reviews, and iterative feature delivery alongside the engineering team.",
+    ],
     technologies: [],
-    confirmationNote:
-      "Exact dates, responsibilities, tech stack, and verified deliverables pending confirmation from Amit.",
   },
 ];

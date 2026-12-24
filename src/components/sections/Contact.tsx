@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PROFILE } from "@/data/profile";
@@ -164,6 +164,27 @@ export function Contact() {
                 </a>
               </li>
             ) : null}
+
+            <li>
+              <a
+                href="/resume.pdf"
+                download="Amit_Yadav_Resume.pdf"
+                className="group flex items-center justify-between py-3.5 transition-colors"
+              >
+                <div>
+                  <span className="block text-sm font-medium text-ink group-hover:text-accent-bright">
+                    Resume (PDF)
+                  </span>
+                  <span className="font-mono text-[11px] text-ink-secondary">
+                    Amit_Yadav_Resume.pdf
+                  </span>
+                </div>
+                <Download
+                  className="h-4 w-4 text-ink-muted group-hover:text-accent-bright"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
           </ul>
         </div>
       </div>

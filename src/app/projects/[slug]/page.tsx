@@ -179,7 +179,23 @@ export default async function ProjectDetailPage({
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-between border border-line-strong px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-accent hover:bg-accent/10"
                     >
-                      <span>GitHub Repository</span>
+                      <span>
+                        {project.githubBackendUrl
+                          ? "Frontend Repository"
+                          : "GitHub Repository"}
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
+
+                  {project.githubBackendUrl ? (
+                    <a
+                      href={project.githubBackendUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-between border border-line-strong px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-accent hover:bg-accent/10"
+                    >
+                      <span>Backend Repository</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   ) : null}

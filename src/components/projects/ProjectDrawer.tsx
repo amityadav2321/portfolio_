@@ -68,11 +68,12 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
 
           {/* Slide-over editorial sheet */}
           <motion.aside
+            data-lenis-prevent
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-line bg-graphite px-6 py-8 sm:px-10"
+            className="relative z-10 flex h-full max-h-svh w-full max-w-2xl flex-col overflow-y-auto overscroll-contain touch-pan-y border-l border-line bg-graphite px-6 py-8 sm:px-10"
           >
             <div className="flex items-center justify-between border-b border-line pb-5">
               <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em]">
@@ -101,7 +102,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
 
             <div className="mt-6 shrink-0 overflow-hidden rounded-[6px] border border-line bg-obsidian">
               {project.imageUrl ? (
-                <div className="relative aspect-[16/10] w-full">
+                <div className="relative aspect-[16/9] w-full">
                   <Image
                     src={project.imageUrl}
                     alt={`${project.title} — ${project.subtitle}`}
@@ -208,7 +209,19 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   rel="noopener noreferrer"
                   className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-5 text-xs font-medium text-ink transition-colors hover:border-line-accent hover:bg-accent/10"
                 >
-                  <span>GitHub</span>
+                  <span>{project.githubBackendUrl ? "Frontend Repo" : "GitHub"}</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              {project.githubBackendUrl ? (
+                <a
+                  href={project.githubBackendUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-5 text-xs font-medium text-ink transition-colors hover:border-line-accent hover:bg-accent/10"
+                >
+                  <span>Backend Repo</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               ) : null}

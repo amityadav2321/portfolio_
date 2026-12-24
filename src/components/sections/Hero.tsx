@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PROFILE } from "@/data/profile";
@@ -60,6 +60,15 @@ export function Hero() {
             >
               <span>Let&apos;s Connect</span>
             </ButtonLink>
+
+            <a
+              href="/resume.pdf"
+              download="Amit_Yadav_Resume.pdf"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-line-strong bg-obsidian/45 px-6 text-sm font-medium text-ink-secondary backdrop-blur-sm transition-colors hover:border-line-accent hover:text-ink"
+            >
+              <Download className="h-4 w-4 text-accent-bright" aria-hidden="true" />
+              <span>Resume</span>
+            </a>
           </div>
         </div>
 
