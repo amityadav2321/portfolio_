@@ -386,6 +386,8 @@ Status: COMPLETE & LIVE-QA VERIFIED (Ready to push to Vercel)
 - [x] Added temporary `public/resume.pdf` (`51,378` bytes) with download actions in `Hero`, `Contact` (`Direct Channels`), and `CommandPalette` (`Ctrl+K`).
 - [ ] Plug in optional `Thoughtsketch` dates/bullets (or overwrite `public/resume.pdf` with a newer version later).
 - [ ] Optionally remove unused legacy `.png` extracts / v1 scene files after approval.
+- [x] Responsive portrait placement (`Hero` `00` on tablet/desktop `>= 768px`, `About` `01` on mobile `< 768px`).
+- [x] Full-site live QA & alignment polish across `1440×900`, `768×1024`, and `390×844` (fixed `#mindset` `HTTP / WS` gap & tablet SVG scaling, tablet `Header` clipping, `#projects` subtitle wrapping).
 - [ ] Commit & push to GitHub to redeploy `https://portfolio-two-iota-cw15yl0qxt.vercel.app/`.
 
 ---

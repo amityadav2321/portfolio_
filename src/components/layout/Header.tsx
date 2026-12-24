@@ -55,7 +55,7 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
             {HEADER_LINKS.map((item) => {
               const isActive = activeSection === item.id;
@@ -115,7 +115,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               aria-label="Open navigation menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-line-strong bg-obsidian/70 text-ink transition-colors hover:border-line-accent hover:text-accent-bright md:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-line-strong bg-obsidian/70 text-ink transition-colors hover:border-line-accent hover:text-accent-bright lg:hidden"
             >
               <Menu className="h-4.5 w-4.5" aria-hidden="true" />
             </button>

@@ -103,7 +103,7 @@ export function CommandPalette() {
         hint: "EASTER EGG",
         keywords: "sudo hire amit recruiter job contact",
         action: () =>
-          `ACCESS GRANTED. Reach out: ${PROFILE.email ?? "LinkedIn"} · linkedin.com/in/amit-yadav-23/`,
+          `ACCESS GRANTED. Reach out: ${PROFILE.email ?? "LinkedIn"} · linkedin.com/in/amit-yadav23/`,
       },
       {
         id: "resume",
@@ -160,7 +160,7 @@ export function CommandPalette() {
         keywords: "linkedin profile connect",
         action: () => {
           window.open(
-            "https://www.linkedin.com/in/amit-yadav-23/",
+            "https://www.linkedin.com/in/amit-yadav23/",
             "_blank",
             "noopener,noreferrer"
           );

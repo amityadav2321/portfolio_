@@ -295,7 +295,7 @@ function ProjectExhibitCard({
                 <span className="block truncate font-display text-base font-medium leading-tight text-white">
                   {project.title}
                 </span>
-                <span className="block truncate text-[11px] text-ink-secondary">
+                <span className="line-clamp-2 text-[11px] leading-snug text-ink-secondary">
                   {project.subtitle}
                 </span>
               </div>

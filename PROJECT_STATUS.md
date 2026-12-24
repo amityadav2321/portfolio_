@@ -396,6 +396,34 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 25 December 2026 — Google Antigravity (Gemini) — GPU-Composited 1.0s Twin-Door Intro Opening (`IntroCurtain.tsx`)
+- **Tasks completed:** Replaced JS-driven door exit animation in `src/components/intro/IntroCurtain.tsx` with native GPU-composited CSS `translate3d` transitions (`transform 1000ms cubic-bezier(0.28, 0.88, 0.32, 1)`, `900ms` on Skip/ESC, `0ms` delay) so both doors glide visibly apart at locked 60/120fps even while Three.js warms up underneath. Added `2px` electric-blue & violet inner door rails, soft unveiling scrim behind the doors, and `3.2s` hold + `1.0s` visible opening (~`4.2s` total).
+- **Files changed:** `src/components/intro/IntroCurtain.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server started on `http://localhost:3005`.
+
+### 25 December 2026 — Google Antigravity (Gemini) — Silky Aperture Door Transition (`IntroCurtain.tsx`)
+- **Tasks completed:** Upgraded `src/components/intro/IntroCurtain.tsx` to an explicit `"loading" → "opening" → "done"` GPU-composited choreography: removes the competing outer opacity fade, exhales title/emblem/metadata out smoothly, ignites a luminous electric-blue/violet center seam flare, parts twin obsidian doors with `[0.77, 0, 0.175, 1]` deceleration and soft feathered edge glows over `1.05s` (`0.72s` on Skip/ESC), unlocks body scroll and `pointer-events` immediately as the doors begin opening, and runs cleanly at `~4.65s` total (`3.5s` hold + `1.15s` open).
+- **Files changed:** `src/components/intro/IntroCurtain.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server started on `http://localhost:3005`.
+
+### 25 December 2026 — Google Antigravity (Gemini) — 3.8s Reliable IntroCurtain & LinkedIn Handle Fix
+- **Tasks completed:**
+  - Upgraded `src/components/intro/IntroCurtain.tsx`: replaced `sessionStorage` skip with a client-only in-memory flag so the intro reliably appears on **every** full page load/reload (without replaying on SPA back-navigation from `/projects/[slug]`), rendered immediately from SSR (zero flash), extended duration to **3.8s** (`3800ms`) with rotating geometric emblem, 4 cycling status phases, honest `0→100%` sweep bar, body scroll lock while active, instant `Skip` / `ESC` / `Enter`, and aperture door reveal.
+  - Fixed displayed LinkedIn handle in `src/data/profile.ts` (`linkedin.com/in/amit-yadav-23` → `linkedin.com/in/amit-yadav23`) matching `https://www.linkedin.com/in/amit-yadav23/` everywhere.
+- **Files changed:** `src/components/intro/IntroCurtain.tsx`, `src/data/profile.ts`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server started on `http://localhost:3005`.
+
+### 25 December 2026 — Google Antigravity (Gemini) — Responsive Portrait Split + Final Full-Site QA & Alignment Polish
+- **Tasks completed:**
+  - Configured responsive portrait placement: **`>= 768px` (tablet & desktop)** displays Amit's portrait on the right side of **Hero (`00`)** (`hidden md:block`, `md:grid-cols-12`) keeping the central `AtriumCore` untouched; **`< 768px` (mobile)** displays the portrait centered inside **About (`01`)** (`md:hidden`) right below the intro paragraph.
+  - Completed a full top-to-bottom live audit across Desktop (`1440×900`), Tablet (`768×1024`), Mobile (`390×844`), `/projects/knowledgeos`, and `/resume.pdf` (`0` console errors, `0` failed requests out of 50).
+  - Fixed all 3 alignment/clipping issues found during QA:
+    1. Widened `02 Frontend → 03 API Gateway` gap in `EngineeringMindset.tsx` (`viewBox="0 0 900 306"`, `72px` gap) so `HTTP / WS` sits cleanly with zero overlap/clipping, and added `md:min-w-0` so the diagram scales seamlessly on tablet with zero horizontal scrollbar.
+    2. Switched desktop nav breakpoint in `Header.tsx` from `md:` → `lg:` (`1024px`) so tablet (`768px`) renders the clean compact header (`AY AMIT.EXE`, `Jump · ⌘K`, audio toggle, menu button) with zero right-edge clipping.
+    3. Changed `#projects` card subtitle class from `truncate` → `line-clamp-2` in `Projects.tsx` so longer descriptions wrap cleanly instead of clipping mid-word.
+- **Files changed:** `src/components/sections/{Hero,About,EngineeringMindset,Projects}.tsx`, `src/components/layout/Header.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server live at `http://localhost:3005`.
+
 ### 25 December 2026 — Google Antigravity (Gemini) — Moved Portrait Exclusively to Hero (`00`)
 - **Tasks completed:** Moved the large floating editorial portrait (`public/images/amit-portrait.jpg`) exclusively to the right side of section `00` (`src/components/sections/Hero.tsx`, `xl:max-w-[340px]` above the live status & social strip; centered above the headline on mobile `max-w-[220px]`) and removed it from `src/components/sections/About.tsx` (restoring the clean `lg:col-span-6` left column + open right side for the 3D `LayerTower`). Zero 3D scene/camera/animation files modified.
 - **Files changed:** `src/components/sections/{Hero,About}.tsx`, `PROJECT_STATUS.md`.

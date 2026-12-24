@@ -40,8 +40,8 @@ export const PROFILE: ProfileData = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/amit-yadav-23/",
-      handle: "linkedin.com/in/amit-yadav-23",
+      href: "https://www.linkedin.com/in/amit-yadav23/",
+      handle: "linkedin.com/in/amit-yadav23",
       platform: "linkedin",
     },
     {

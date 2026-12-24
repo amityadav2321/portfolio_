@@ -43,9 +43,9 @@ const ARCH_NODES: ArchNode[] = [
     step: "02",
     label: "Frontend",
     sublabel: "React · Next.js",
-    x: 178,
+    x: 170,
     y: 122,
-    w: 124,
+    w: 122,
     h: 64,
     tone: "blue",
     description: "Typed client layer dispatches HTTP/WS calls and handles UI state.",
@@ -57,7 +57,7 @@ const ARCH_NODES: ArchNode[] = [
     step: "03",
     label: "API Gateway",
     sublabel: "REST · WS · SSE",
-    x: 342,
+    x: 364,
     y: 122,
     w: 128,
     h: 64,
@@ -71,7 +71,7 @@ const ARCH_NODES: ArchNode[] = [
     step: "GUARD",
     label: "Auth & RBAC",
     sublabel: "JWT · OAuth",
-    x: 342,
+    x: 364,
     y: 22,
     w: 128,
     h: 58,
@@ -85,7 +85,7 @@ const ARCH_NODES: ArchNode[] = [
     step: "04",
     label: "Backend Service",
     sublabel: "Node · Spring Boot",
-    x: 514,
+    x: 534,
     y: 122,
     w: 140,
     h: 64,
@@ -99,7 +99,7 @@ const ARCH_NODES: ArchNode[] = [
     step: "05A",
     label: "Database",
     sublabel: "Postgres · MongoDB",
-    x: 702,
+    x: 734,
     y: 56,
     w: 142,
     h: 62,
@@ -113,7 +113,7 @@ const ARCH_NODES: ArchNode[] = [
     step: "05B",
     label: "Services & RT",
     sublabel: "WebRTC · AI/RAG",
-    x: 702,
+    x: 734,
     y: 184,
     w: 142,
     h: 62,
@@ -141,27 +141,27 @@ const FLOW_PATHS: FlowPath[] = [
     id: "ui-fe",
     from: "ui",
     to: "fe",
-    d: "M 142 154 L 178 154",
+    d: "M 142 154 L 170 154",
     tone: "blue",
   },
   {
     id: "fe-api",
     from: "fe",
     to: "api",
-    d: "M 302 154 L 342 154",
+    d: "M 292 154 L 364 154",
     label: "HTTP / WS",
-    labelX: 322,
-    labelY: 144,
+    labelX: 328,
+    labelY: 143,
     tone: "blue",
   },
   {
     id: "api-auth",
     from: "api",
     to: "auth",
-    d: "M 392 122 L 392 80",
+    d: "M 412 122 L 412 80",
     label: "Verify",
-    labelX: 368,
-    labelY: 102,
+    labelX: 386,
+    labelY: 103,
     tone: "violet",
     dashed: true,
   },
@@ -169,36 +169,36 @@ const FLOW_PATHS: FlowPath[] = [
     id: "auth-api",
     from: "auth",
     to: "api",
-    d: "M 420 80 L 420 122",
+    d: "M 442 80 L 442 122",
     label: "OK",
-    labelX: 438,
-    labelY: 102,
+    labelX: 462,
+    labelY: 103,
     tone: "violet",
   },
   {
     id: "api-svc",
     from: "api",
     to: "svc",
-    d: "M 470 154 L 514 154",
+    d: "M 492 154 L 534 154",
     tone: "blue",
   },
   {
     id: "svc-db",
     from: "svc",
     to: "db",
-    d: "M 654 142 C 678 142, 676 87, 702 87",
+    d: "M 674 142 C 704 142, 702 87, 734 87",
     label: "Query",
-    labelX: 678,
-    labelY: 98,
+    labelX: 702,
+    labelY: 96,
     tone: "cyan",
   },
   {
     id: "svc-ext",
     from: "svc",
     to: "ext",
-    d: "M 654 168 C 678 168, 676 215, 702 215",
+    d: "M 674 168 C 704 168, 702 215, 734 215",
     label: "Event",
-    labelX: 678,
+    labelX: 702,
     labelY: 204,
     tone: "violet",
   },
@@ -206,9 +206,9 @@ const FLOW_PATHS: FlowPath[] = [
     id: "response-return",
     from: "svc",
     to: "fe",
-    d: "M 584 186 C 584 268, 240 268, 240 186",
+    d: "M 604 186 C 604 266, 231 266, 231 186",
     label: "JSON / SSE / Live Response → UI Update",
-    labelX: 412,
+    labelX: 418,
     labelY: 256,
     tone: "return",
     dashed: true,
@@ -364,8 +364,8 @@ export function EngineeringMindset() {
 
           <div className="overflow-x-auto px-3 pt-5 pb-3 sm:px-6">
             <svg
-              viewBox="0 0 870 306"
-              className="h-auto w-full min-w-[700px]"
+              viewBox="0 0 900 306"
+              className="h-auto w-full min-w-[600px] md:min-w-0"
               role="img"
               aria-label="Interactive end-to-end full-stack request flow diagram"
             >
@@ -423,7 +423,7 @@ export function EngineeringMindset() {
               <rect
                 x="24"
                 y="272"
-                width="820"
+                width="852"
                 height="24"
                 rx="4"
                 fill="rgba(47,123,255,0.06)"
@@ -431,7 +431,7 @@ export function EngineeringMindset() {
                 strokeWidth="1"
               />
               <text
-                x="434"
+                x="450"
                 y="287"
                 textAnchor="middle"
                 fill="#8a98b0"
@@ -483,9 +483,9 @@ export function EngineeringMindset() {
                         y={path.labelY}
                         textAnchor="middle"
                         fill={active ? "#dcebff" : "#7c8aa3"}
-                        fontSize="8.5"
+                        fontSize={path.id === "fe-api" ? "7.8" : "8.5"}
                         fontFamily="var(--font-geist-mono), monospace"
-                        letterSpacing="0.06em"
+                        letterSpacing={path.id === "fe-api" ? "0.02em" : "0.06em"}
                       >
                         {path.label}
                       </text>
