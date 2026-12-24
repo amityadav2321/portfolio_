@@ -396,6 +396,11 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 25 December 2026 — Google Antigravity (Gemini) — Enlarged Floating Editorial Portrait (`About.tsx`)
+- **Tasks completed:** Refactored `src/components/sections/About.tsx` to a single-DOM CSS Grid layout placing the floating editorial portrait (`public/images/amit-portrait.jpg`) in the far-right column (`lg:col-start-7 lg:ml-auto xl:max-w-[380px]`, ~`380×475px` — **4.6× larger area** than the prior `178×219px` thumbnail) with `Fig. 01 — Portrait` hairline header and bottom identity plate, keeping the entire 3D `LayerTower` visible in the center gap and leaving zero 3D/camera/animation files modified. Restored full width to the intro summary and placed the portrait right below the intro on mobile (`< lg`).
+- **Files changed:** `src/components/sections/About.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server started on `http://localhost:3005`.
+
 ### 25 December 2026 — Google Antigravity (Gemini) — Added Floating Editorial Portrait (`About.tsx`)
 - **Tasks completed:** Saved Amit's uploaded portrait to `public/images/amit-portrait.jpg` (`198,521` bytes) and added a floating `aspect-[4/5]` editorial portrait frame beside the intro paragraph in `src/components/sections/About.tsx` — keeping original natural colors with an obsidian frame border, subtle dark radial/bottom edge vignette, electric-blue corner registration ticks, gentle drift animation (pauses on hover, respects reduced motion), and `lg:col-span-6` left-column placement so the 3D `LayerTower` remains unobstructed.
 - **Files added/changed:** `public/images/amit-portrait.jpg`, `src/components/sections/About.tsx`, `PROJECT_STATUS.md`.
