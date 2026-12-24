@@ -46,7 +46,7 @@ export function Skills() {
 
       <div className="editorial-container relative z-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <Eyebrow index="03" label="Chamber — Signal Matrix" />
+          <Eyebrow index="04" label="Engineering Toolkit" />
           <h2
             id="skills-heading"
             className="font-display-tight mt-4 text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.03] text-ink"

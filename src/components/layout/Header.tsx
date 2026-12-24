@@ -88,11 +88,11 @@ export function Header() {
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              aria-label="Open AMIT.EXE command palette"
+              aria-label="Quick navigation"
               className="hidden h-8 items-center gap-2 rounded-full border border-line-strong bg-obsidian/55 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary backdrop-blur-sm transition-colors hover:border-line-accent hover:text-ink sm:inline-flex"
             >
               <Terminal className="h-3 w-3 text-accent-bright" aria-hidden="true" />
-              <span>Ctrl K</span>
+              <span>Jump · ⌘K</span>
             </button>
 
             <AudioToggle />

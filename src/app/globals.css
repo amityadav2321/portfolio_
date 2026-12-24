@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Core Surfaces */
-  --color-obsidian: #06070a;
-  --color-graphite: #0d1016;
-  --color-slate-surface: #131822;
+  /* Core Surfaces — Deep Black / Midnight Navy / Very Dark Blue */
+  --color-obsidian: #03050a;
+  --color-graphite: #0a0f1c;
+  --color-slate-surface: #111829;
 
   /* Ink / Typography */
-  --color-ink: #f3f5f8;
-  --color-ink-secondary: #a1aec2;
-  --color-ink-muted: #8592a8;
+  --color-ink: #f4f6fb;
+  --color-ink-secondary: #a7b4c9;
+  --color-ink-muted: #8a98b0;
 
-  /* Electric Blue Accent System */
+  /* Electric Blue Primary + Restrained Violet Secondary Accent */
   --color-accent: #2f7bff;
-  --color-accent-bright: #5da0ff;
+  --color-accent-bright: #64a5ff;
   --color-accent-dim: #1d4ed8;
+  --color-accent-violet: #8b7bff;
   --color-status-live: #22c55e;
 
   /* Structural Borders */
   --color-line: rgba(255, 255, 255, 0.09);
   --color-line-strong: rgba(255, 255, 255, 0.18);
-  --color-line-accent: rgba(47, 123, 255, 0.45);
+  --color-line-accent: rgba(47, 123, 255, 0.5);
+  --color-line-violet: rgba(139, 123, 255, 0.36);
 
   /* Semantic Aliases */
   --color-background: var(--color-obsidian);
@@ -38,14 +40,18 @@
 
 :root {
   color-scheme: dark;
-  --background: #06070a;
-  --foreground: #f3f5f8;
+  --background: #03050a;
+  --foreground: #f4f6fb;
 }
 
 html {
   background-color: #06070a;
   color: #f3f5f8;
   scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 html.lenis,

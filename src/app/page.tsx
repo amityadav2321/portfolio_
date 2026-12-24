@@ -1,7 +1,9 @@
 import { IntroCurtain } from "@/components/intro/IntroCurtain";
 import { NavRail } from "@/components/layout/NavRail";
 import { About } from "@/components/sections/About";
+import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
+import { EngineeringMindset } from "@/components/sections/EngineeringMindset";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
@@ -13,18 +15,19 @@ export default function HomePage() {
     <div className="relative bg-obsidian">
       <IntroCurtain />
 
-      {/* Live continuous 158m Infinite Architecture 3D world */}
+      {/* Continuous midnight-navy + electric-blue + violet 3D architectural universe */}
       <SceneStageLoader />
 
       <NavRail />
 
-      {/* Unobstructed editorial HUD sections gliding over the living chambers */}
       <div className="relative z-10">
         <Hero />
         <About />
+        <EngineeringMindset />
         <Experience />
         <Skills />
         <Projects />
+        <Achievements />
         <Contact />
       </div>
     </div>

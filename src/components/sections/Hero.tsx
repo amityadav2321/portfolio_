@@ -18,16 +18,18 @@ export function Hero() {
       {/* Subtle bottom-left localized scrim only — Atrium Core shines completely unobstructed */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]"
         style={{
           background:
-            "linear-gradient(0deg, rgba(4,6,11,0.78) 0%, rgba(4,6,11,0.28) 55%, rgba(4,6,11,0) 100%)",
+            "linear-gradient(0deg, rgba(4,6,11,0.88) 0%, rgba(4,6,11,0.44) 55%, rgba(4,6,11,0) 100%)",
         }}
       />
 
       <div className="editorial-container relative z-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <Eyebrow index="00" label={PROFILE.positioning} className="mb-5" />
+          <div style={{ textShadow: "0 2px 18px rgba(4,6,11,0.9)" }}>
+            <Eyebrow index="00" label={PROFILE.positioning} className="mb-5" />
+          </div>
 
           <h1
             id="hero-heading"
@@ -43,7 +45,7 @@ export function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <ButtonLink href="#projects" variant="primary" size="lg">
-              <span>Enter Projects</span>
+              <span>Explore My Work</span>
               <ArrowDownRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 aria-hidden="true"
@@ -56,7 +58,7 @@ export function Hero() {
               size="lg"
               className="bg-obsidian/45 backdrop-blur-sm"
             >
-              <span>Contact</span>
+              <span>Let&apos;s Connect</span>
             </ButtonLink>
           </div>
         </div>

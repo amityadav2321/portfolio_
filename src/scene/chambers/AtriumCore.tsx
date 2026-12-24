@@ -158,8 +158,8 @@ export function AtriumCore({ reducedMotion }: AtriumCoreProps) {
         </mesh>
 
         <mesh ref={ringCRef} rotation={[Math.PI / 2.6, -0.3, 0]}>
-          <torusGeometry args={[3.25, 0.015, 10, 120]} />
-          <meshBasicMaterial color="#9cc5ff" transparent opacity={0.32} />
+          <torusGeometry args={[3.25, 0.018, 10, 120]} />
+          <meshBasicMaterial color="#9688ff" transparent opacity={0.42} />
         </mesh>
       </group>
     </group>

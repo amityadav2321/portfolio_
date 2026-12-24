@@ -1,9 +1,11 @@
 export type SectionId =
   | "hero"
   | "about"
+  | "mindset"
   | "experience"
   | "skills"
   | "projects"
+  | "achievements"
   | "contact";
 
 export interface NavItem {

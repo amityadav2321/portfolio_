@@ -47,19 +47,23 @@ export function Contact() {
 
       <div className="editorial-container relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <Eyebrow index="05" label="Chamber — Open Horizon" />
+          <div style={{ textShadow: "0 2px 18px rgba(4,6,11,0.95)" }}>
+            <Eyebrow index="06" label="Final Destination — Contact" />
+          </div>
 
           <h2
             id="contact-heading"
-            className="font-display-tight mt-5 text-[clamp(2.5rem,6vw,5.25rem)] font-medium leading-[0.98] text-ink"
+            className="font-display-tight mt-5 text-[clamp(2.35rem,5.4vw,4.75rem)] font-medium uppercase leading-[0.98] text-ink"
             style={{ textShadow: "0 10px 42px rgba(0,0,0,0.65)" }}
           >
-            Let&apos;s build something dependable.
+            Have an idea?
+            <br />
+            Let&apos;s build something.
           </h2>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/85 sm:text-lg">
-            Open to conversations on backend engineering, full-stack systems,
-            real-time applications, and software engineering roles.
+            Interested in building something meaningful or discussing an
+            opportunity? Let&apos;s connect.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3.5">

@@ -350,7 +350,7 @@ Acceptance criteria:
 
 # PHASE 12 — `AMIT.EXE: INFINITE ARCHITECTURE` UPGRADE
 
-Status: IMPLEMENTED & BUILD-VERIFIED (Live visual QA paused for tomorrow)
+Status: COMPLETE & LIVE-QA VERIFIED (Ready to push to Vercel)
 
 ## Audit & Creative Direction
 - [x] Audited live deployed Vercel site (`https://portfolio-two-iota-cw15yl0qxt.vercel.app/`).
@@ -373,9 +373,11 @@ Status: IMPLEMENTED & BUILD-VERIFIED (Live visual QA paused for tomorrow)
 - [x] Preserved all verified `src/data/*`, `ProjectDrawer.tsx`, `/projects/[slug]`, and SEO routes.
 - [x] Verified `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors/warnings), and `npm run build` (12/12 static pages).
 
-## Remaining (Tomorrow)
-- [ ] Complete live browser visual QA across desktop (`1440×900`), tablet, and mobile (`390×844`).
-- [ ] Apply any camera/lighting/contrast polish tweaks spotted during QA.
+## Live QA & Polish (24 December 2026)
+- [x] Complete live browser visual QA across desktop (`1440×900`) and mobile (`390×844`) — 0 console errors, 0 failed requests.
+- [x] Applied 5 polish fixes (distance-scaled camera catch-up, tighter Z-fog separation, `scroll-margin-top`, mobile/eyebrow micro-contrast, snappier `0.18s` tab fade) and rebuilt cleanly.
+
+## Optional Final Launch Items
 - [ ] Optionally remove unused v1 scene files (`MonolithCore`, `AmbientGrid`, `SceneDirector`, `LightingRig`, `ProjectSculptures`) after approval.
 - [ ] Plug in optional exact URLs (project repos, live demos, LeetCode, Code360), Thoughtsketch dates/bullets, and screenshots.
 - [ ] Commit & push to GitHub to redeploy `https://portfolio-two-iota-cw15yl0qxt.vercel.app/`.
@@ -384,8 +386,4 @@ Status: IMPLEMENTED & BUILD-VERIFIED (Live visual QA paused for tomorrow)
 
 # CURRENT NEXT TASK
 
-Resume tomorrow at **Phase 12 Live QA & Polish** on `http://localhost:3005`:
-1. Visually inspect all 6 chambers, 4 living project worlds, `Ctrl+K` Command Palette, `AudioToggle`, and fixed `MobileDrawer` (`Contact 05`) on desktop and mobile.
-2. Fine-tune camera framing, fog/lighting, and edge-HUD contrast where needed.
-3. Add any extra verified URLs/dates/screenshots Amit provides.
-4. Push to GitHub to redeploy Vercel (`https://portfolio-two-iota-cw15yl0qxt.vercel.app/`).
+Commit and push to GitHub to redeploy **`AMIT.EXE — Infinite Architecture`** to Vercel (`https://portfolio-two-iota-cw15yl0qxt.vercel.app/`). Optional: add exact project URLs / Thoughtsketch dates / screenshots or approve deleting unused v1 scene files first.

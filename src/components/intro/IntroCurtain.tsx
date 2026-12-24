@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { PROFILE } from "@/data/profile";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const STORAGE_KEY = "ay_intro_seen_v2";
+const STORAGE_KEY = "ay_intro_seen_v3";
 
 function subscribeNoop() {
   return () => {};
@@ -24,8 +24,8 @@ function getServerIntroSnapshot(): boolean {
 }
 
 /**
- * Cinematic monumental gate-parting intro (< 1.15s, skippable, once per tab).
- * Opens vertically like basalt atrium doors revealing the live 3D world beneath.
+ * Short, honest architectural aperture reveal (< 0.85s, zero fake progress %,
+ * skippable immediately, once per tab session, bypassed for reduced motion).
  */
 export function IntroCurtain() {
   const reducedMotion = useReducedMotion();
@@ -35,7 +35,6 @@ export function IntroCurtain() {
     getServerIntroSnapshot
   );
   const [dismissed, setDismissed] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   const visible = canShow && !reducedMotion && !dismissed;
 
@@ -44,40 +43,21 @@ export function IntroCurtain() {
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
-      // Ignore storage errors
+      // Ignore storage restrictions
     }
   }, []);
 
   useEffect(() => {
     if (!visible) return;
 
-    const start = performance.now();
-    const duration = 1050;
-    let rafId = 0;
-    let closeTimeout = 0;
-
-    const tick = (now: number) => {
-      const ratio = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - ratio, 3);
-      setProgress(Math.round(eased * 100));
-
-      if (ratio < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        closeTimeout = window.setTimeout(dismiss, 140);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-
+    const timer = window.setTimeout(dismiss, 780);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" || event.key === "Enter") dismiss();
     };
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.clearTimeout(closeTimeout);
+      window.clearTimeout(timer);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [visible, dismiss]);
@@ -87,17 +67,17 @@ export function IntroCurtain() {
       {visible ? (
         <motion.div
           role="status"
-          aria-label="Entering AMIT.EXE"
-          exit={{ opacity: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+          aria-label="Initializing AMIT.EXE"
+          exit={{ opacity: 0, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } }}
           className="fixed inset-0 z-[130] flex flex-col justify-between bg-obsidian"
         >
-          {/* Upper basalt aperture shutter */}
+          {/* Upper aperture door */}
           <motion.div
-            exit={{ y: "-100%", transition: { duration: 0.72, ease: [0.76, 0, 0.24, 1] } }}
-            className="flex flex-1 flex-col justify-between border-b border-accent/40 bg-obsidian px-6 pt-8 pb-6 sm:px-12"
+            exit={{ y: "-100%", transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] } }}
+            className="flex flex-1 flex-col justify-between border-b border-accent/45 bg-obsidian px-6 pt-8 pb-6 sm:px-12"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bright">
+              <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent-bright">
                 AMIT.EXE
               </span>
               <button
@@ -113,32 +93,30 @@ export function IntroCurtain() {
                 {PROFILE.name}
               </p>
               <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.26em] text-ink-muted">
-                Entering Infinite Architecture
+                Initializing Experience
               </p>
             </div>
           </motion.div>
 
-          {/* Lower basalt aperture shutter */}
+          {/* Lower aperture door */}
           <motion.div
-            exit={{ y: "100%", transition: { duration: 0.72, ease: [0.76, 0, 0.24, 1] } }}
-            className="flex flex-1 flex-col justify-between border-t border-accent/40 bg-obsidian px-6 pt-6 pb-8 sm:px-12"
+            exit={{ y: "100%", transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] } }}
+            className="flex flex-1 flex-col justify-between border-t border-accent-violet/35 bg-obsidian px-6 pt-6 pb-8 sm:px-12"
           >
-            <div className="mx-auto w-full max-w-md">
-              <div className="relative h-px w-full overflow-hidden bg-line">
-                <div
-                  className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-75 ease-out"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
+            <div className="mx-auto h-px w-full max-w-sm overflow-hidden bg-line">
+              <motion.div
+                initial={{ x: "-100%" }}
+                animate={{ x: "100%" }}
+                transition={{ duration: 0.72, ease: [0.65, 0, 0.35, 1] }}
+                className="h-full w-full bg-gradient-to-r from-transparent via-accent-bright to-accent-violet"
+              />
             </div>
 
-            <div className="flex items-end justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
                 {PROFILE.positioning}
               </span>
-              <span className="font-mono text-2xl tabular-nums text-ink sm:text-3xl">
-                {String(progress).padStart(3, "0")}
-              </span>
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-bright" aria-hidden="true" />
             </div>
           </motion.div>
         </motion.div>

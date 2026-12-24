@@ -213,7 +213,7 @@ export function CommandPalette() {
                     if (typeof result === "string") setOutput(result);
                   }
                 }}
-                placeholder="Type a command (projects, devpilot, whoami, sudo hire amit)..."
+                placeholder="Jump to a section, project, or action..."
                 className="w-full bg-transparent font-mono text-sm text-ink placeholder:text-ink-muted focus:outline-none"
               />
               <button

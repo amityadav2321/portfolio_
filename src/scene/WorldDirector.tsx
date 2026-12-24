@@ -59,41 +59,55 @@ export function WorldDirector({ reducedMotion }: WorldDirectorProps) {
     const px = reducedMotion ? 0 : scrollStore.pointerX * (isPortrait ? 0.25 : 0.75);
     const py = reducedMotion ? 0 : scrollStore.pointerY * (isPortrait ? 0.15 : 0.42);
 
+    const desiredCamX = targetPos.x + xOffset + px;
+    const desiredCamY = (layerY !== null ? layerY + 0.5 : targetPos.y + yLift) + py;
+    const desiredCamZ = targetPos.z + zPull - (inAbout ? 2.1 : 0);
+
+    // Accelerate catch-up on large anchor jumps or rapid resizes so the
+    // camera never trails far behind the active DOM section.
+    const camDist = Math.hypot(
+      desiredCamX - camPoint.current.x,
+      desiredCamY - camPoint.current.y,
+      desiredCamZ - camPoint.current.z
+    );
+    const camLambda = camDist > 12 ? 8.0 : 3.6;
+    const lookLambda = camDist > 12 ? 8.5 : 4.2;
+
     camPoint.current.x = THREE.MathUtils.damp(
       camPoint.current.x,
-      targetPos.x + xOffset + px,
-      2.6,
+      desiredCamX,
+      camLambda,
       dt
     );
     camPoint.current.y = THREE.MathUtils.damp(
       camPoint.current.y,
-      (layerY !== null ? layerY + 0.5 : targetPos.y + yLift) + py,
-      2.6,
+      desiredCamY,
+      camLambda,
       dt
     );
     camPoint.current.z = THREE.MathUtils.damp(
       camPoint.current.z,
-      targetPos.z + zPull - (inAbout ? 2.1 : 0),
-      2.6,
+      desiredCamZ,
+      camLambda,
       dt
     );
 
     lookPoint.current.x = THREE.MathUtils.damp(
       lookPoint.current.x,
       isPortrait ? 0 : targetLook.x,
-      3.0,
+      lookLambda,
       dt
     );
     lookPoint.current.y = THREE.MathUtils.damp(
       lookPoint.current.y,
       (layerY !== null ? layerY : targetLook.y) - (isPortrait ? 1.15 : 0),
-      3.0,
+      lookLambda,
       dt
     );
     lookPoint.current.z = THREE.MathUtils.damp(
       lookPoint.current.z,
       targetLook.z,
-      3.0,
+      lookLambda,
       dt
     );
 

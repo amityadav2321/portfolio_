@@ -1,12 +1,13 @@
 import type { NavItem, ProfileData } from "@/types/portfolio";
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: "hero", index: "00", label: "Overview", href: "#hero" },
+  { id: "hero", index: "00", label: "Home", href: "#hero" },
   { id: "about", index: "01", label: "About", href: "#about" },
-  { id: "experience", index: "02", label: "Experience", href: "#experience" },
-  { id: "skills", index: "03", label: "Skills", href: "#skills" },
-  { id: "projects", index: "04", label: "Projects", href: "#projects" },
-  { id: "contact", index: "05", label: "Contact", href: "#contact" },
+  { id: "mindset", index: "02", label: "Mindset", href: "#mindset" },
+  { id: "experience", index: "03", label: "Experience", href: "#experience" },
+  { id: "skills", index: "04", label: "Skills", href: "#skills" },
+  { id: "projects", index: "05", label: "Projects", href: "#projects" },
+  { id: "contact", index: "06", label: "Contact", href: "#contact" },
 ];
 
 export const PROFILE: ProfileData = {
@@ -16,7 +17,7 @@ export const PROFILE: ProfileData = {
   company: "Thoughtsketch Technologies",
   positioning: "Full-Stack Developer | Backend Engineer",
   tagline:
-    "Engineering resilient backend systems, real-time apps, and sharp full-stack interfaces.",
+    "I build scalable applications and turn complex ideas into practical software.",
   summary:
     "Computer Engineering student (9.40/10 CGPA, 280+ DSA problems solved on LeetCode and Code360) and Software Engineer Intern at Thoughtsketch Technologies. I build full-stack web applications and backend systems with Java, Spring Boot, Node.js, React, Next.js, relational and document databases, Docker, and real-time protocols.",
   focusAreas: [

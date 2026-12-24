@@ -132,22 +132,29 @@ export function AtmosphereRig({ tier, reducedMotion }: AtmosphereRigProps) {
       <color ref={bgRef} attach="background" args={["#04060b"]} />
       <fog ref={fogRef} attach="fog" args={["#04060b", 14, 44]} />
 
-      {/* Dramatic cathedral lighting rig */}
-      <hemisphereLight args={["#9db7e0", "#05070c", 0.5]} />
+      {/* Dramatic cathedral lighting rig — midnight navy + electric blue + restrained violet rim */}
+      <hemisphereLight args={["#9db7e0", "#080614", 0.56]} />
 
       {/* Overhead silver-white architectural key */}
       <directionalLight
         position={[8, 22, 12]}
-        intensity={1.9}
-        color="#e4edf9"
+        intensity={2.05}
+        color="#e8effc"
       />
 
       {/* Dynamic mood-tinted rim light */}
       <directionalLight
         ref={accentDirRef}
         position={[-14, 8, -20]}
-        intensity={1.35}
+        intensity={1.55}
         color="#2f7bff"
+      />
+
+      {/* Restrained violet counter-rim for chromatic depth (studio quality, zero neon slop) */}
+      <directionalLight
+        position={[14, 5, -16]}
+        intensity={0.62}
+        color="#7b68ee"
       />
 
       {/* Cursor-reactive localized specular highlight */}
