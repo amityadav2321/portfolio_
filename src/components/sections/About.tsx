@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PROFILE, PROFILE_METRICS } from "@/data/profile";
@@ -132,9 +133,91 @@ export function About() {
               Systems first. Interfaces sharp.
             </h2>
 
-            <p className="mt-5 max-w-xl text-sm leading-[1.78] text-ink/90 sm:text-base">
-              {PROFILE.summary}
-            </p>
+            <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-7">
+              <p className="max-w-xl flex-1 text-sm leading-[1.78] text-ink/90 sm:text-base">
+                {PROFILE.summary}
+              </p>
+
+              {/* Floating editorial portrait frame */}
+              <motion.figure
+                initial={reducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative mx-auto w-[184px] shrink-0 sm:mx-0 sm:w-[168px] md:w-[178px]"
+              >
+                <div
+                  className={cn(
+                    "relative",
+                    !reducedMotion && "animate-project-float"
+                  )}
+                  style={
+                    {
+                      "--float-duration": "7.5s",
+                      "--float-delay": "0.2s",
+                    } as React.CSSProperties
+                  }
+                >
+                  {/* Subtle ambient electric-blue halo behind frame */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-3 rounded-2xl bg-[radial-gradient(circle_at_50%_40%,rgba(47,123,255,0.22),transparent_70%)] opacity-70 blur-xl transition-opacity duration-500 group-hover:opacity-100"
+                  />
+
+                  {/* Obsidian frame shell */}
+                  <div className="relative rounded-[10px] border border-line-strong bg-obsidian/90 p-1.5 shadow-[0_24px_56px_-22px_rgba(0,0,0,0.92),0_0_30px_-14px_rgba(47,123,255,0.32)] backdrop-blur-md transition-colors duration-300 group-hover:border-line-accent">
+                    {/* Architectural corner registration ticks */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-px -left-px h-3 w-3 rounded-tl-[10px] border-t-2 border-l-2 border-accent-bright/80"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-px -right-px h-3 w-3 rounded-tr-[10px] border-t-2 border-r-2 border-accent-bright/80"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-px -left-px h-3 w-3 rounded-bl-[10px] border-b-2 border-l-2 border-accent-bright/80"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 rounded-br-[10px] border-r-2 border-b-2 border-accent-bright/80"
+                    />
+
+                    {/* Portrait viewport — original photo colors with subtle dark edge vignette */}
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[6px] bg-obsidian">
+                      <Image
+                        src="/images/amit-portrait.jpg"
+                        alt="Portrait of Amit Yadav"
+                        fill
+                        sizes="(max-width: 640px) 184px, 178px"
+                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+
+                      {/* Subtle dark radial edge vignette + soft bottom fade */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            "radial-gradient(ellipse 80% 78% at 50% 42%, transparent 48%, rgba(4,6,11,0.58) 100%), linear-gradient(180deg, rgba(4,6,11,0.12) 0%, transparent 28%, transparent 66%, rgba(4,6,11,0.82) 100%)",
+                        }}
+                      />
+
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-2.5 py-2">
+                        <span className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-ink/95">
+                          Amit Yadav
+                        </span>
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-status-live shadow-[0_0_8px_rgba(52,211,153,0.85)]"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.figure>
+            </div>
           </motion.div>
 
           {/* Animated Core Stack Priority Pillars: MERN -> Spring Boot -> Docker & Cloud */}

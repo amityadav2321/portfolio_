@@ -396,6 +396,11 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 25 December 2026 — Google Antigravity (Gemini) — Added Floating Editorial Portrait (`About.tsx`)
+- **Tasks completed:** Saved Amit's uploaded portrait to `public/images/amit-portrait.jpg` (`198,521` bytes) and added a floating `aspect-[4/5]` editorial portrait frame beside the intro paragraph in `src/components/sections/About.tsx` — keeping original natural colors with an obsidian frame border, subtle dark radial/bottom edge vignette, electric-blue corner registration ticks, gentle drift animation (pauses on hover, respects reduced motion), and `lg:col-span-6` left-column placement so the 3D `LayerTower` remains unobstructed.
+- **Files added/changed:** `public/images/amit-portrait.jpg`, `src/components/sections/About.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server restarted on `http://localhost:3005`.
+
 ### 25 December 2026 — Google Antigravity (Gemini) — Wired Resume PDF Download (`/resume.pdf`)
 - **Tasks completed:** Copied Amit's latest uploaded resume (`51,378` bytes) to `public/resume.pdf` as a temporary drop-in (easy to swap later by overwriting `public/resume.pdf`). Added direct download actions in `src/components/sections/Hero.tsx` (`Resume` button), `src/components/sections/Contact.tsx` (`Resume (PDF)` row in `Direct Channels`), and `src/components/hud/CommandPalette.tsx` (`Download Resume (PDF)` quick-jump command).
 - **Files added/changed:** `public/resume.pdf`, `src/components/sections/{Hero,Contact}.tsx`, `src/components/hud/CommandPalette.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
