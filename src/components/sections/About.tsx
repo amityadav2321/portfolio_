@@ -117,130 +117,114 @@ export function About() {
         }}
       />
 
-      <div className="editorial-container relative z-10 grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start">
-        {/* Intro block — top-left on desktop */}
-        <motion.div
-          initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6 lg:col-start-1 lg:row-start-1"
-        >
-          <Eyebrow index="01" label="Chamber — Architecture" />
-          <h2
-            id="about-heading"
-            className="font-display-tight mt-4 text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.03] text-ink"
+      <div className="editorial-container relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <motion.div
+            initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           >
-            Systems first. Interfaces sharp.
-          </h2>
+            <Eyebrow index="01" label="Chamber — Architecture" />
+            <h2
+              id="about-heading"
+              className="font-display-tight mt-4 text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.03] text-ink"
+            >
+              Systems first. Interfaces sharp.
+            </h2>
 
-          <p className="mt-5 max-w-xl text-sm leading-[1.78] text-ink/90 sm:text-base">
-            {PROFILE.summary}
-          </p>
-        </motion.div>
+            <p className="mt-5 max-w-xl text-sm leading-[1.78] text-ink/90 sm:text-base">
+              {PROFILE.summary}
+            </p>
+          </motion.div>
 
-        {/* Gallery-scale floating editorial portrait — far-right on desktop leaving center 3D tower clear */}
-        <motion.figure
-          initial={reducedMotion ? undefined : { opacity: 0, y: 20, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative mx-auto w-full max-w-[290px] sm:max-w-[330px] lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:ml-auto lg:max-w-[320px] lg:self-center xl:max-w-[380px]"
-        >
-          {/* Hairline architectural index bar */}
-          <div className="mb-2.5 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-secondary">
-            <span className="inline-flex items-center gap-2">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-status-live shadow-[0_0_8px_rgba(52,211,153,0.85)]"
-                aria-hidden="true"
-              />
-              <span>Fig. 01 — Portrait</span>
-            </span>
-            <span className="text-ink-muted">{PROFILE.location ?? "India"}</span>
-          </div>
-
-          <div
-            className={cn(
-              "relative",
-              !reducedMotion && "animate-project-float"
-            )}
-            style={
-              {
-                "--float-duration": "7.5s",
-                "--float-delay": "0.2s",
-              } as React.CSSProperties
-            }
+          {/* Mobile-only portrait frame (< 768px) — tablet & desktop show portrait in Hero (00) */}
+          <motion.figure
+            initial={reducedMotion ? undefined : { opacity: 0, y: 18, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative mx-auto mt-7 w-full max-w-[280px] sm:max-w-[310px] md:hidden"
           >
-            {/* Subtle ambient electric-blue halo behind frame */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-5 rounded-3xl bg-[radial-gradient(circle_at_50%_40%,rgba(47,123,255,0.22),transparent_70%)] opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-            />
-
-            {/* Obsidian matte frame shell */}
-            <div className="relative rounded-[14px] border border-line-strong bg-obsidian/88 p-2 shadow-[0_32px_72px_-26px_rgba(0,0,0,0.94),0_0_40px_-16px_rgba(47,123,255,0.34)] backdrop-blur-md transition-colors duration-300 group-hover:border-line-accent sm:p-2.5">
-              {/* Architectural corner registration ticks */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-px -left-px h-4 w-4 rounded-tl-[14px] border-t-2 border-l-2 border-accent-bright/85"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-px -right-px h-4 w-4 rounded-tr-[14px] border-t-2 border-r-2 border-accent-bright/85"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 rounded-bl-[14px] border-b-2 border-l-2 border-accent-bright/85"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-px -bottom-px h-4 w-4 rounded-br-[14px] border-r-2 border-b-2 border-accent-bright/85"
-              />
-
-              {/* Portrait viewport — original photo colors with subtle dark edge vignette */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[9px] bg-obsidian">
-                <Image
-                  src="/images/amit-portrait.jpg"
-                  alt="Portrait of Amit Yadav"
-                  fill
-                  sizes="(max-width: 640px) 290px, (max-width: 1024px) 330px, 380px"
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-                />
-
-                {/* Subtle dark radial edge vignette + soft bottom fade */}
-                <div
+            <div className="mb-2 flex items-center justify-between px-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-secondary">
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-status-live shadow-[0_0_8px_rgba(52,211,153,0.85)]"
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 84% 80% at 50% 42%, transparent 50%, rgba(4,6,11,0.56) 100%), linear-gradient(180deg, rgba(4,6,11,0.14) 0%, transparent 28%, transparent 64%, rgba(4,6,11,0.86) 100%)",
-                  }}
+                />
+                <span>Fig. 01 — Portrait</span>
+              </span>
+              <span className="text-ink-muted">{PROFILE.location ?? "India"}</span>
+            </div>
+
+            <div
+              className={cn("relative", !reducedMotion && "animate-project-float")}
+              style={
+                {
+                  "--float-duration": "7.5s",
+                  "--float-delay": "0.2s",
+                } as React.CSSProperties
+              }
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_50%_40%,rgba(47,123,255,0.22),transparent_70%)] opacity-75 blur-2xl"
+              />
+              <div className="relative rounded-[14px] border border-line-strong bg-obsidian/88 p-2 shadow-[0_28px_64px_-24px_rgba(0,0,0,0.94),0_0_34px_-16px_rgba(47,123,255,0.34)] backdrop-blur-md">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -left-px h-3.5 w-3.5 rounded-tl-[14px] border-t-2 border-l-2 border-accent-bright/85"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -right-px h-3.5 w-3.5 rounded-tr-[14px] border-t-2 border-r-2 border-accent-bright/85"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px -left-px h-3.5 w-3.5 rounded-bl-[14px] border-b-2 border-l-2 border-accent-bright/85"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-px -bottom-px h-3.5 w-3.5 rounded-br-[14px] border-r-2 border-b-2 border-accent-bright/85"
                 />
 
-                {/* Editorial bottom identity plate */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-4 py-3.5">
-                  <div>
-                    <span className="block font-display text-sm font-medium tracking-[-0.01em] text-ink sm:text-base">
-                      {PROFILE.name}
-                    </span>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.13em] text-ink/80">
-                      {PROFILE.positioning}
-                    </span>
-                  </div>
-                  <span
-                    className="mb-1 h-2 w-2 shrink-0 rounded-full bg-status-live shadow-[0_0_10px_rgba(52,211,153,0.9)]"
-                    aria-hidden="true"
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[9px] bg-obsidian">
+                  <Image
+                    src="/images/amit-portrait.jpg"
+                    alt="Portrait of Amit Yadav"
+                    fill
+                    sizes="(max-width: 640px) 280px, 310px"
+                    className="object-cover object-top"
                   />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse 84% 80% at 50% 42%, transparent 50%, rgba(4,6,11,0.56) 100%), linear-gradient(180deg, rgba(4,6,11,0.14) 0%, transparent 28%, transparent 64%, rgba(4,6,11,0.86) 100%)",
+                    }}
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-3.5 py-3">
+                    <div>
+                      <span className="block font-display text-sm font-medium text-ink">
+                        {PROFILE.name}
+                      </span>
+                      <span className="block font-mono text-[9px] uppercase tracking-[0.12em] text-ink/80">
+                        {PROFILE.positioning}
+                      </span>
+                    </div>
+                    <span
+                      className="mb-1 h-1.5 w-1.5 shrink-0 rounded-full bg-status-live shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </motion.figure>
+          </motion.figure>
 
-        {/* Core pillars, snapshot strip & interactive 5-layer tower controls — lower-left on desktop */}
-        <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2">
           {/* Animated Core Stack Priority Pillars: MERN -> Spring Boot -> Docker & Cloud */}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {STACK_PILLARS.map((pillar, idx) => (
               <motion.div
                 key={pillar.label}
@@ -396,6 +380,9 @@ export function About() {
             </div>
           </div>
         </div>
+
+        {/* Open space allowing the 5-layer floating 3D tower to breathe unobstructed */}
+        <div className="hidden lg:col-span-6 lg:block" aria-hidden="true" />
       </div>
     </section>
   );

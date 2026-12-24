@@ -396,6 +396,11 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 25 December 2026 — Google Antigravity (Gemini) — Moved Portrait Exclusively to Hero (`00`)
+- **Tasks completed:** Moved the large floating editorial portrait (`public/images/amit-portrait.jpg`) exclusively to the right side of section `00` (`src/components/sections/Hero.tsx`, `xl:max-w-[340px]` above the live status & social strip; centered above the headline on mobile `max-w-[220px]`) and removed it from `src/components/sections/About.tsx` (restoring the clean `lg:col-span-6` left column + open right side for the 3D `LayerTower`). Zero 3D scene/camera/animation files modified.
+- **Files changed:** `src/components/sections/{Hero,About}.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server started on `http://localhost:3005`.
+
 ### 25 December 2026 — Google Antigravity (Gemini) — Enlarged Floating Editorial Portrait (`About.tsx`)
 - **Tasks completed:** Refactored `src/components/sections/About.tsx` to a single-DOM CSS Grid layout placing the floating editorial portrait (`public/images/amit-portrait.jpg`) in the far-right column (`lg:col-start-7 lg:ml-auto xl:max-w-[380px]`, ~`380×475px` — **4.6× larger area** than the prior `178×219px` thumbnail) with `Fig. 01 — Portrait` hairline header and bottom identity plate, keeping the entire 3D `LayerTower` visible in the center gap and leaving zero 3D/camera/animation files modified. Restored full width to the intro summary and placed the portrait right below the intro on mobile (`< lg`).
 - **Files changed:** `src/components/sections/About.tsx`, `PROJECT_STATUS.md`.
