@@ -260,7 +260,8 @@ function renderArtworkCanvas(project: ProjectItem): HTMLCanvasElement | null {
     connectify: drawConnectifyArtwork,
     callnix: drawCallnixArtwork,
   };
-  drawMap[project.slug](ctx);
+  const drawFn = drawMap[project.slug as ProjectSculptureId] ?? drawKnowledgeOSArtwork;
+  drawFn(ctx);
 
   // Bottom dark gradient scrim for razor-sharp exhibit label readability
   const scrim = ctx.createLinearGradient(0, HEIGHT * 0.52, 0, HEIGHT);

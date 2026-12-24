@@ -1,8 +1,7 @@
-import type { ProjectSculptureId } from "@/types/portfolio";
 import { cn } from "@/lib/utils";
 
 interface ProjectSchematicProps {
-  slug: ProjectSculptureId;
+  slug: string;
   className?: string;
 }
 

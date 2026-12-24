@@ -224,7 +224,7 @@ export default function ProjectGalleryCanvas({
             isHovered={hoveredSlug === project.slug}
             isFocused={selectedSlug === project.slug}
             onHover={(h) => {
-              const next = h ? project.slug : null;
+              const next = h ? (project.slug as ProjectSculptureId) : null;
               setHoveredSlug(next);
               onHoverChange(next);
             }}

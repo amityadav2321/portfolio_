@@ -136,7 +136,8 @@ export function subscribeCommandPalette(fn: BoolListener): () => void {
 
 export function getActiveMood(): ChamberMood {
   if (scrollStore.activeSection === "projects" && scrollStore.activeProject) {
-    return PROJECT_MOODS[scrollStore.activeProject];
+    const known = PROJECT_MOODS[scrollStore.activeProject as ProjectSculptureId];
+    if (known) return known;
   }
   return SECTION_MOODS[scrollStore.activeSection] ?? SECTION_MOODS.hero;
 }

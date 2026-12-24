@@ -1,4 +1,4 @@
-import type { ProjectSculptureId, SectionId } from "@/types/portfolio";
+import type { SectionId } from "@/types/portfolio";
 
 /**
  * Mutable scroll and scene store read directly by R3F's useFrame()
@@ -8,14 +8,14 @@ export interface ScrollStoreState {
   progress: number;
   velocity: number;
   activeSection: SectionId;
-  activeProject: ProjectSculptureId | null;
+  activeProject: string | null;
   highlightedLayer: number | null;
   pointerX: number;
   pointerY: number;
 }
 
 type SectionListener = (section: SectionId) => void;
-type ProjectListener = (project: ProjectSculptureId | null) => void;
+type ProjectListener = (project: string | null) => void;
 
 export const scrollStore: ScrollStoreState = {
   progress: 0,
@@ -34,7 +34,7 @@ export function setHighlightedLayer(layer: number | null): void {
   scrollStore.highlightedLayer = layer;
 }
 
-export function setActiveProject(project: ProjectSculptureId | null): void {
+export function setActiveProject(project: string | null): void {
   if (scrollStore.activeProject === project) return;
   scrollStore.activeProject = project;
   projectListeners.forEach((listener) => listener(project));

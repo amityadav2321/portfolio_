@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ExternalLink, X } from "lucide-react";
@@ -98,8 +99,21 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               <p className="mt-1.5 text-sm text-ink-secondary">{project.subtitle}</p>
             </div>
 
-            <div className="mt-6">
-              <ProjectSchematic slug={project.slug} />
+            <div className="mt-6 shrink-0 overflow-hidden rounded-[6px] border border-line bg-obsidian">
+              {project.imageUrl ? (
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src={project.imageUrl}
+                    alt={`${project.title} — ${project.subtitle}`}
+                    fill
+                    sizes="(max-width: 768px) 92vw, 600px"
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+              ) : (
+                <ProjectSchematic slug={project.slug} />
+              )}
             </div>
 
             <div className="mt-8 space-y-7 text-sm leading-relaxed">

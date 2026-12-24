@@ -396,6 +396,17 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 24 December 2026 — Google Antigravity (Gemini) — Dynamic Floating Projects Gallery + HD Images + `AMIT.EXE` Polish
+- **Tasks completed:**
+  - Replaced extracted preview PNGs with Amit's 4 crisp HD 16:9 images (`public/projects/{knowledgeos,devpilot,connectify,callnix}.jpg`) wired via `next/image` across the gallery, `ProjectDrawer`, and `/projects/[slug]`.
+  - Upgraded `Projects.tsx` to a **100% dynamic floating 3D exhibit gallery** (`slug: string` in `types/portfolio.ts`): deterministic seeded angles, vertical offsets, drift durations/phases, and cycling glow themes so adding project #5, #6, #7+ in `src/data/projects.ts` automatically works with zero extra edits.
+  - Built iconic 4-project orbital centerpiece (`FEATURED / PROJECTS / Beyond the Code.` + floating glass cube + glowing circular blue pedestal) with unshared `1–4 | 5–8 | 9–12` columns (`~122.3px` horizontal clearance on both sides at `1440×900`, zero overlap).
+  - Fixed `ProjectDrawer.tsx` flexbox image collapse (`shrink-0` — verified `574.4×359px` full HD preview visible above `Problem`).
+  - Also shipped restrained violet secondary accent (`globals.css`, `AtmosphereRig.tsx`, `AtriumCore.tsx`), fast honest `<0.85s` `IntroCurtain.tsx` (zero fake progress `%`), non-intrusive `CursorAura.tsx`, interactive `EngineeringMindset.tsx` architecture diagram + 6-step workflow, and dedicated `Achievements.tsx` section.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages), live browser QA at `1440×900` & `390×844` (ALL PASS — 4 HD JPEGs HTTP `200`, `122.3px` clearance, `ProjectDrawer` `359px` HD preview + `Escape` close, `/projects/knowledgeos` sharp, zero mobile overflow, `0` console errors). Server running at `http://localhost:3005`.
+- **Optional cleanup (pending approval):** Earlier unused `.png` extracts in `public/projects/` and legacy v1 files (`src/scene/core/*`, `SceneDirector.tsx`, `LightingRig.tsx`, `sculptures/ProjectSculptures.tsx`, `gallery/*`) remain untouched on disk per `AGENTS.md`.
+- **Next task:** Push to GitHub to redeploy `https://portfolio-two-iota-cw15yl0qxt.vercel.app/` (or add future projects directly in `src/data/projects.ts`).
+
 ### 24 December 2026 — Google Antigravity (Gemini) — Phase 12 Live QA & Polish Complete
 - **Tasks completed:** Full live browser QA audit of `AMIT.EXE — Infinite Architecture` on `http://localhost:3005` (`1440×900` desktop + `390×844` mobile) followed by 5 polish tweaks and clean rebuild.
 - **Files updated:** `src/scene/WorldDirector.tsx` (distance-scaled camera catch-up), `src/lib/worldState.ts` (tighter Z-fog separation between chambers), `src/app/globals.css` (`scroll-margin-top: 4.5rem`), `src/components/sections/{Hero,Projects,Contact}.tsx` (mobile scrim & eyebrow micro-contrast + snappier `0.18s` tab fade), `PROJECT_STATUS.md`, `TASKS.md`.

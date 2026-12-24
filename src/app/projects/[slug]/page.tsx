@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
@@ -73,8 +74,21 @@ export default async function ProjectDetailPage({
           </div>
         </header>
 
-        <div className="mt-10">
-          <ProjectSchematic slug={project.slug} className="aspect-[16/6]" />
+        <div className="mt-10 overflow-hidden rounded-[8px] border border-line bg-obsidian">
+          {project.imageUrl ? (
+            <div className="relative aspect-[16/9] w-full">
+              <Image
+                src={project.imageUrl}
+                alt={`${project.title} — ${project.subtitle}`}
+                fill
+                sizes="(max-width: 1024px) 94vw, 960px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          ) : (
+            <ProjectSchematic slug={project.slug} className="aspect-[16/6]" />
+          )}
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">

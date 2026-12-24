@@ -376,6 +376,9 @@ Status: COMPLETE & LIVE-QA VERIFIED (Ready to push to Vercel)
 ## Live QA & Polish (24 December 2026)
 - [x] Complete live browser visual QA across desktop (`1440×900`) and mobile (`390×844`) — 0 console errors, 0 failed requests.
 - [x] Applied 5 polish fixes (distance-scaled camera catch-up, tighter Z-fog separation, `scroll-margin-top`, mobile/eyebrow micro-contrast, snappier `0.18s` tab fade) and rebuilt cleanly.
+- [x] Upgraded `AMIT.EXE` with violet secondary accent, honest `<0.85s` `IntroCurtain` (no fake `%`), `CursorAura`, interactive `EngineeringMindset` diagram, and dedicated `Achievements` section.
+- [x] Saved Amit's 4 HD project images (`public/projects/{knowledgeos,devpilot,connectify,callnix}.jpg`) and built 100% dynamic floating 3D `Projects` gallery (`slug: string`, orbital centerpiece for 4 projects + organic floating 3-col field for any count).
+- [x] Fixed orbital overlap (`122.3px` clearance each side at `1440×900`) and `ProjectDrawer` image `shrink-0` (`574×359px` HD preview verified live).
 
 ## Optional Final Launch Items
 - [ ] Optionally remove unused v1 scene files (`MonolithCore`, `AmbientGrid`, `SceneDirector`, `LightingRig`, `ProjectSculptures`) after approval.

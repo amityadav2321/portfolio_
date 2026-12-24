@@ -115,6 +115,25 @@ body {
   letter-spacing: -0.03em;
 }
 
+/* Subtle organic floating drift for dynamic project gallery cards */
+@keyframes projectFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-project-float {
+  animation: projectFloat var(--float-duration, 6.5s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+.group:hover .animate-project-float,
+.group:focus-visible .animate-project-float {
+  animation-play-state: paused;
+}
+
 /* Fluid reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   html {

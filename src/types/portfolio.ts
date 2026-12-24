@@ -66,7 +66,7 @@ export type ProjectSculptureId =
   | "callnix";
 
 export interface ProjectItem {
-  slug: ProjectSculptureId;
+  slug: string;
   index: string;
   title: string;
   subtitle: string;

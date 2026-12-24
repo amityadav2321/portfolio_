@@ -38,7 +38,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: null,
     liveUrl: null,
-    imageUrl: null,
+    imageUrl: "/projects/knowledgeos.jpg",
     accentLabel: "ENTERPRISE / WORKFLOW",
   },
   {
@@ -75,7 +75,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: null,
     liveUrl: null,
-    imageUrl: null,
+    imageUrl: "/projects/devpilot.jpg",
     accentLabel: "INDEXING / PGVECTOR",
   },
   {
@@ -112,7 +112,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: null,
     liveUrl: null,
-    imageUrl: null,
+    imageUrl: "/projects/connectify.jpg",
     accentLabel: "REAL-TIME / MESSAGING",
   },
   {
@@ -140,7 +140,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["React.js", "WebRTC", "Socket.IO", "Node.js"],
     githubUrl: null,
     liveUrl: null,
-    imageUrl: null,
+    imageUrl: "/projects/callnix.jpg",
     accentLabel: "WEBRTC / SIGNALING",
   },
 ];
