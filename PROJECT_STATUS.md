@@ -396,6 +396,17 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 25 December 2026 — Google Antigravity (Gemini) — Fixed Premature Intro Unmount Bug (`IntroCurtain.tsx`)
+- **Root cause found:** In `triggerOpen()`, `playedInClientDocument = true` was set *before* `setPhase("opening")`, which caused `useSyncExternalStore` to flip `shouldShow` to `false` on the exact same render — hitting `if (!active) return null` and instantly deleting both doors before a single animation frame could render!
+- **Fix applied:** Moved `playedInClientDocument = true` into the post-animation timeout (`exitMs + 80ms`) and guarded `active = !reducedMotion && (isOpening || (shouldShow && phase !== "done"))` so the twin slate-navy metallic vault doors stay mounted and smoothly glide apart across the full `1.0s` (`0.9s` on Skip/ESC).
+- **Files changed:** `src/components/intro/IntroCurtain.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server started on `http://localhost:3005`.
+
+### 25 December 2026 — Google Antigravity (Gemini) — High-Contrast Left/Right Metallic Vault Doors (`IntroCurtain.tsx`)
+- **Tasks completed:** Diagnosed why the earlier top/bottom obsidian doors looked nearly invisible (almost-black `#03050a` doors blending into the `#03050a` Hero behind them plus a dark `opacity: 0.72` scrim masking the live 3D scene). Replaced with unmistakable **left/right sliding metallic slate-navy vault doors** (`#060a14 → #13203d` gradient, vertical rib lines, zero scrim behind doors, bright `3px` electric-blue & violet glowing inner edge bars traveling with each door), running native GPU-composited `translate3d` (`3.0s` hold + full visible **`1.0s`** opening; **`0.9s`** on Skip/ESC).
+- **Files changed:** `src/components/intro/IntroCurtain.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server started on `http://localhost:3005`. *(Automated browser visual capture skipped because the browser subagent hit a temporary `429` quota limit.)*
+
 ### 25 December 2026 — Google Antigravity (Gemini) — GPU-Composited 1.0s Twin-Door Intro Opening (`IntroCurtain.tsx`)
 - **Tasks completed:** Replaced JS-driven door exit animation in `src/components/intro/IntroCurtain.tsx` with native GPU-composited CSS `translate3d` transitions (`transform 1000ms cubic-bezier(0.28, 0.88, 0.32, 1)`, `900ms` on Skip/ESC, `0ms` delay) so both doors glide visibly apart at locked 60/120fps even while Three.js warms up underneath. Added `2px` electric-blue & violet inner door rails, soft unveiling scrim behind the doors, and `3.2s` hold + `1.0s` visible opening (~`4.2s` total).
 - **Files changed:** `src/components/intro/IntroCurtain.tsx`, `PROJECT_STATUS.md`.

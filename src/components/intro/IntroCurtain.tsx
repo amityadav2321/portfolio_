@@ -55,13 +55,12 @@ export function IntroCurtain() {
   const holdTimerRef = useRef<number | null>(null);
   const openingStartedRef = useRef(false);
 
-  const active = shouldShow && !reducedMotion && phase !== "done";
   const isOpening = phase === "opening";
+  const active = !reducedMotion && (isOpening || (shouldShow && phase !== "done"));
 
   const triggerOpen = useCallback((fast: boolean) => {
     if (openingStartedRef.current) return;
     openingStartedRef.current = true;
-    playedInClientDocument = true;
 
     if (holdTimerRef.current !== null) {
       window.clearTimeout(holdTimerRef.current);
@@ -73,9 +72,11 @@ export function IntroCurtain() {
     setPhase("opening");
     document.body.style.overflow = "";
 
+    // Mark as played ONLY AFTER the doors finish sliding completely open
     finishTimerRef.current = window.setTimeout(() => {
+      playedInClientDocument = true;
       setPhase("done");
-    }, exitMs + 100);
+    }, exitMs + 80);
   }, []);
 
   useEffect(() => {
