@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { CommandPalette } from "@/components/hud/CommandPalette";
-import { CursorAura } from "@/components/ui/CursorAura";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-obsidian text-ink font-sans">
         <SkipLink />
         <SmoothScrollProvider>
-          <CursorAura />
           <ScrollProgressBar />
           <Header />
           <CommandPalette />

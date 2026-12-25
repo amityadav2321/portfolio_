@@ -396,6 +396,16 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 25 December 2026 — Google Antigravity (Gemini) — Removed Cursor Circle Animation (`layout.tsx`)
+- **Tasks completed:** Removed `<CursorAura />` from `src/app/layout.tsx` (leaving `src/components/ui/CursorAura.tsx` untouched on disk per `AGENTS.md` rule).
+- **Files changed:** `src/app/layout.tsx`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox, `38s`). Server restarted on `http://localhost:3005`.
+
+### 25 December 2026 — Google Antigravity (Gemini) — Dual Opposing Certificate Marquee (`CertificateGallery.tsx`)
+- **Tasks completed:** Replaced the overlapping random-drift arena in `src/components/achievements/CertificateGallery.tsx` (and added `.cert-marquee-ltr` / `.cert-marquee-rtl` rules in `src/app/globals.css`) with **two crisp opposing infinite scrolling rows** on tablet & desktop (`>= 640px`): Row 1 (8 certificates) flows **Left → Right** (`42s`), Row 2 (7 certificates) flows **Right → Left** (`46s`), with obsidian edge fade masks, hover-to-pause per row, `Zoom` hover overlay, `Pause / Resume` and `Grid View / Flow View` toggles, category filter pills (switching cleanly to a static grid when filtered), and click-to-open portaled full-focus zoom Lightbox (`←`/`→`/`Escape`, portrait `3:4` support). Mobile (`< 640px`) retains the 4-priority-certificate view + `Load More Certificates (+11)`.
+- **Files changed:** `src/components/achievements/CertificateGallery.tsx`, `src/app/globals.css`, `PROJECT_STATUS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server live at `http://localhost:3005`.
+
 ### 25 December 2026 — Google Antigravity (Gemini) — Fixed Premature Intro Unmount Bug (`IntroCurtain.tsx`)
 - **Root cause found:** In `triggerOpen()`, `playedInClientDocument = true` was set *before* `setPhase("opening")`, which caused `useSyncExternalStore` to flip `shouldShow` to `false` on the exact same render — hitting `if (!active) return null` and instantly deleting both doors before a single animation frame could render!
 - **Fix applied:** Moved `playedInClientDocument = true` into the post-animation timeout (`exitMs + 80ms`) and guarded `active = !reducedMotion && (isOpening || (shouldShow && phase !== "done"))` so the twin slate-navy metallic vault doors stay mounted and smoothly glide apart across the full `1.0s` (`0.9s` on Skip/ESC).

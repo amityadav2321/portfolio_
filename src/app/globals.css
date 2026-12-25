@@ -203,6 +203,21 @@ body {
   animation-play-state: paused;
 }
 
+/* Smooth opposing dual-row infinite marquee for Certificate Gallery */
+.cert-marquee-ltr {
+  animation: skillMarqueeRight 42s linear infinite;
+}
+
+.cert-marquee-rtl {
+  animation: skillMarqueeLeft 46s linear infinite;
+}
+
+.cert-marquee-row:hover .cert-marquee-track,
+.cert-marquee-row:focus-within .cert-marquee-track,
+.cert-marquee-paused .cert-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Subtle horizontal shimmer sweep on focused skill cards */
 @keyframes skillScan {
   0% { transform: translateX(-100%); }

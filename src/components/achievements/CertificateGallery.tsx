@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -10,11 +9,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Grid2x2,
+  MoveHorizontal,
   Pause,
   Play,
   ShieldCheck,
-  Sparkles,
   X,
+  ZoomIn,
 } from "lucide-react";
 import {
   CERTIFICATE_RECORDS,
@@ -100,26 +100,6 @@ const THEME_STYLES: Record<
     badge: "border-emerald-400/45 bg-emerald-500/15 text-emerald-200",
   },
 };
-
-// Carefully distributed percentage coordinates across the floating exhibition
-// arena so all 15 cards drift freely with rich depth and minimal overlap.
-const ARENA_SLOTS: Array<{ left: string; top: string; rot: number; dur: number; delay: number }> = [
-  { left: "2%", top: "4%", rot: -3.5, dur: 15, delay: -1.2 },
-  { left: "27%", top: "3%", rot: 2.8, dur: 17, delay: -3.4 },
-  { left: "53%", top: "5%", rot: -2.2, dur: 14, delay: -2.1 },
-  { left: "78%", top: "3%", rot: 3.5, dur: 16, delay: -5.0 },
-  { left: "10%", top: "26%", rot: 2.2, dur: 18, delay: -4.2 },
-  { left: "38%", top: "24%", rot: -3, dur: 15.5, delay: -0.8 },
-  { left: "66%", top: "25%", rot: 2.6, dur: 17.5, delay: -6.1 },
-  { left: "2%", top: "48%", rot: -2.8, dur: 16.5, delay: -2.8 },
-  { left: "28%", top: "46%", rot: 2, dur: 14.5, delay: -5.4 },
-  { left: "54%", top: "47%", rot: -3.2, dur: 18.5, delay: -1.9 },
-  { left: "79%", top: "46%", rot: 3, dur: 15.2, delay: -3.9 },
-  { left: "6%", top: "68%", rot: 3.2, dur: 17.2, delay: -4.7 },
-  { left: "31%", top: "67%", rot: -2, dur: 16.2, delay: -2.5 },
-  { left: "56%", top: "68%", rot: 2.5, dur: 14.8, delay: -0.5 },
-  { left: "79%", top: "67%", rot: -3, dur: 16.8, delay: -6.3 },
-];
 
 function CertificatePlate({
   cert,
@@ -248,7 +228,7 @@ export function CertificateGallery() {
     () => false
   );
   const [filter, setFilter] = useState<"All" | CertificateGroup>("All");
-  const [mode, setMode] = useState<"float" | "grid">("float");
+  const [mode, setMode] = useState<"marquee" | "grid">("marquee");
   const [paused, setPaused] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
@@ -269,6 +249,14 @@ export function CertificateGallery() {
           ...filteredCerts.filter((c) => !MOBILE_TOP_IDS.includes(c.id)),
         ]
       : filteredCerts;
+
+  // Split evenly into two opposing infinite rows when viewing the full set
+  const useMarquee = mode === "marquee" && filter === "All";
+  const rowSplitIndex = Math.ceil(visibleCerts.length / 2);
+  const rowOne = visibleCerts.slice(0, rowSplitIndex).map((cert, i) => ({ cert, idx: i }));
+  const rowTwo = visibleCerts
+    .slice(rowSplitIndex)
+    .map((cert, i) => ({ cert, idx: rowSplitIndex + i }));
 
   const focusedCert =
     focusedIndex !== null ? visibleCerts[focusedIndex] ?? null : null;
@@ -349,105 +337,188 @@ export function CertificateGallery() {
         </div>
 
         <div className="flex items-center gap-2">
-          {mode === "float" && !reducedMotion ? (
+          {useMarquee && !reducedMotion ? (
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
-              className="hidden h-8 items-center gap-1.5 rounded-full border border-line-strong bg-obsidian/60 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:border-line-accent hover:text-ink lg:inline-flex"
+              className="hidden h-8 items-center gap-1.5 rounded-full border border-line-strong bg-obsidian/60 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:border-line-accent hover:text-ink sm:inline-flex"
             >
               {paused ? (
                 <Play className="h-3 w-3 text-accent-bright" aria-hidden="true" />
               ) : (
                 <Pause className="h-3 w-3 text-accent-bright" aria-hidden="true" />
               )}
-              <span>{paused ? "Resume" : "Pause Drift"}</span>
+              <span>{paused ? "Resume" : "Pause"}</span>
             </button>
           ) : null}
 
-          <button
-            type="button"
-            onClick={() => setMode((m) => (m === "float" ? "grid" : "float"))}
-            className="hidden h-8 items-center gap-1.5 rounded-full border border-line-strong bg-obsidian/60 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:border-line-accent hover:text-ink lg:inline-flex"
-          >
-            {mode === "float" ? (
-              <Grid2x2 className="h-3 w-3 text-accent-bright" aria-hidden="true" />
-            ) : (
-              <Sparkles className="h-3 w-3 text-accent-bright" aria-hidden="true" />
-            )}
-            <span>{mode === "float" ? "Grid View" : "Float View"}</span>
-          </button>
+          {filter === "All" ? (
+            <button
+              type="button"
+              onClick={() => setMode((m) => (m === "marquee" ? "grid" : "marquee"))}
+              className="hidden h-8 items-center gap-1.5 rounded-full border border-line-strong bg-obsidian/60 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:border-line-accent hover:text-ink sm:inline-flex"
+            >
+              {mode === "marquee" ? (
+                <Grid2x2 className="h-3 w-3 text-accent-bright" aria-hidden="true" />
+              ) : (
+                <MoveHorizontal className="h-3 w-3 text-accent-bright" aria-hidden="true" />
+              )}
+              <span>{mode === "marquee" ? "Grid View" : "Flow View"}</span>
+            </button>
+          ) : null}
         </div>
       </div>
 
-      {/* Desktop Floating Exhibition Arena */}
-      {mode === "float" ? (
+      {/* Tablet & Desktop: Two Opposing Infinite Scrolling Certificate Rows */}
+      {useMarquee ? (
         <div
           className={cn(
-            "relative mt-6 hidden h-[760px] w-full overflow-hidden rounded-[8px] border border-line bg-[#040711]/85 lg:block",
-            (paused || reducedMotion) && "cert-arena-paused"
+            "relative mt-7 hidden overflow-hidden rounded-[10px] border border-line bg-[#040711]/82 py-7 sm:block",
+            (paused || reducedMotion) && "cert-marquee-paused"
           )}
         >
-          {/* Ambient radial spotlights */}
+          {/* Ambient radial spotlight */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(45% 45% at 24% 34%, rgba(47,123,255,0.14), transparent 72%), radial-gradient(40% 42% at 76% 62%, rgba(139,123,255,0.14), transparent 72%), radial-gradient(50% 40% at 50% 50%, rgba(16,185,129,0.06), transparent 75%)",
+                "radial-gradient(48% 55% at 18% 30%, rgba(47,123,255,0.1), transparent 72%), radial-gradient(48% 55% at 82% 72%, rgba(139,123,255,0.1), transparent 72%)",
             }}
           />
 
-          {visibleCerts.map((cert, idx) => {
-            const slot = ARENA_SLOTS[idx % ARENA_SLOTS.length];
-            const theme = THEME_STYLES[cert.theme];
-            const driftClass = `cert-drift-${idx % 4}`;
-            const cardStyle = {
-              left: filter === "All" ? slot.left : `${(idx % 4) * 24 + 4}%`,
-              top: filter === "All" ? slot.top : `${Math.floor(idx / 4) * 32 + 12}%`,
-              "--cert-rot": `${slot.rot}deg`,
-              "--cert-dur": `${slot.dur}s`,
-              "--cert-delay": `${slot.delay}s`,
-              zIndex: 5 + (idx % 5),
-            } as CSSProperties;
+          {/* Soft obsidian edge fade masks */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-[#040711] to-transparent lg:w-28"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-[#040711] to-transparent lg:w-28"
+          />
 
-            return (
-              <button
-                key={cert.id}
-                type="button"
-                onClick={() => openCert(idx)}
-                style={cardStyle}
-                aria-label={`Focus certificate: ${cert.title} from ${cert.issuer}`}
-                className={cn(
-                  "cert-card-wrap group absolute w-[205px] cursor-pointer overflow-hidden rounded-[8px] border bg-obsidian/95 text-left shadow-[0_18px_40px_rgba(0,0,0,0.62)] transition-transform duration-300 ease-out hover:scale-[1.16] hover:shadow-[0_24px_65px_rgba(47,123,255,0.34)] focus-visible:scale-[1.16] focus-visible:outline-none",
-                  theme.border,
-                  driftClass
-                )}
-              >
-                <CertificatePlate cert={cert} />
-                <div className="flex items-center justify-between border-t border-white/10 bg-[#060914] px-3 py-1.5">
-                  <span className="truncate font-mono text-[9px] text-ink-secondary">
-                    {cert.title}
-                  </span>
-                  <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-accent-bright opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                    Focus ↗
-                  </span>
-                </div>
-              </button>
-            );
-          })}
+          <div className="relative z-10 flex flex-col gap-5">
+            {/* ROW 1 — Left → Right */}
+            <div className="cert-marquee-row overflow-hidden py-1.5">
+              <div className="cert-marquee-track cert-marquee-ltr flex w-max">
+                {[0, 1].map((dup) => (
+                  <div
+                    key={dup}
+                    aria-hidden={dup === 1}
+                    className="flex shrink-0 items-stretch gap-5 pr-5"
+                  >
+                    {rowOne.map(({ cert, idx }) => {
+                      const theme = THEME_STYLES[cert.theme];
+                      return (
+                        <button
+                          key={`${dup}-${cert.id}`}
+                          type="button"
+                          tabIndex={dup === 1 ? -1 : 0}
+                          onClick={() => openCert(idx)}
+                          aria-label={`Zoom certificate: ${cert.title} from ${cert.issuer}`}
+                          className={cn(
+                            "group relative w-[250px] shrink-0 overflow-hidden rounded-[8px] border bg-obsidian/95 text-left shadow-[0_14px_34px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:border-line-accent hover:shadow-[0_20px_50px_rgba(47,123,255,0.3)] focus-visible:outline-none md:w-[272px] lg:w-[292px]",
+                            theme.border
+                          )}
+                        >
+                          <div className="relative">
+                            <CertificatePlate cert={cert} />
+                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-obsidian/45 opacity-0 backdrop-blur-[1px] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-line-accent/70 bg-obsidian/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">
+                                <ZoomIn className="h-3.5 w-3.5 text-accent-bright" aria-hidden="true" />
+                                <span>Zoom</span>
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#060914] px-3.5 py-2.5">
+                            <div className="min-w-0">
+                              <span className="block truncate text-xs font-medium text-ink">
+                                {cert.title}
+                              </span>
+                              <span className="block truncate font-mono text-[9.5px] text-ink-muted">
+                                {cert.issuer}
+                              </span>
+                            </div>
+                            <ZoomIn
+                              className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-colors group-hover:text-accent-bright"
+                              aria-hidden="true"
+                            />
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-          <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-            Hover to pause · Click any certificate to focus
+            {/* ROW 2 — Right → Left */}
+            <div className="cert-marquee-row overflow-hidden py-1.5">
+              <div className="cert-marquee-track cert-marquee-rtl flex w-max">
+                {[0, 1].map((dup) => (
+                  <div
+                    key={dup}
+                    aria-hidden={dup === 1}
+                    className="flex shrink-0 items-stretch gap-5 pr-5"
+                  >
+                    {rowTwo.map(({ cert, idx }) => {
+                      const theme = THEME_STYLES[cert.theme];
+                      return (
+                        <button
+                          key={`${dup}-${cert.id}`}
+                          type="button"
+                          tabIndex={dup === 1 ? -1 : 0}
+                          onClick={() => openCert(idx)}
+                          aria-label={`Zoom certificate: ${cert.title} from ${cert.issuer}`}
+                          className={cn(
+                            "group relative w-[250px] shrink-0 overflow-hidden rounded-[8px] border bg-obsidian/95 text-left shadow-[0_14px_34px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:border-line-accent hover:shadow-[0_20px_50px_rgba(139,123,255,0.28)] focus-visible:outline-none md:w-[272px] lg:w-[292px]",
+                            theme.border
+                          )}
+                        >
+                          <div className="relative">
+                            <CertificatePlate cert={cert} />
+                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-obsidian/45 opacity-0 backdrop-blur-[1px] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-line-accent/70 bg-obsidian/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">
+                                <ZoomIn className="h-3.5 w-3.5 text-accent-bright" aria-hidden="true" />
+                                <span>Zoom</span>
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#060914] px-3.5 py-2.5">
+                            <div className="min-w-0">
+                              <span className="block truncate text-xs font-medium text-ink">
+                                {cert.title}
+                              </span>
+                              <span className="block truncate font-mono text-[9.5px] text-ink-muted">
+                                {cert.issuer}
+                              </span>
+                            </div>
+                            <ZoomIn
+                              className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-colors group-hover:text-accent-bright"
+                              aria-hidden="true"
+                            />
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="relative z-20 mt-5 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+            Hover a row to pause · Click any certificate to zoom
           </p>
         </div>
       ) : null}
 
-      {/* Clean Grid View (always visible on mobile/tablet, toggled on desktop) */}
+      {/* Clean Grid View (mobile default with 4-card cap + Load More; tablet/desktop when filtered or toggled to Grid View) */}
       <div
         className={cn(
-          "mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3",
-          mode === "float" ? "lg:hidden" : "lg:grid-cols-4"
+          "mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
+          useMarquee && "sm:hidden"
         )}
       >
         {visibleCerts.map((cert, idx) => {
@@ -470,7 +541,7 @@ export function CertificateGallery() {
                   {cert.title}
                 </span>
                 <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.1em] text-accent-bright">
-                  View
+                  Zoom
                 </span>
               </div>
             </button>
