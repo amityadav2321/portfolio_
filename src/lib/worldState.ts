@@ -83,6 +83,13 @@ export const SECTION_MOODS: Record<SectionId, ChamberMood> = {
     fogFar: 29,
     beamOpacity: 0.24,
   },
+  repos: {
+    accent: "#4cc9f0",
+    fog: "#050811",
+    fogNear: 12,
+    fogFar: 31,
+    beamOpacity: 0.19,
+  },
   achievements: {
     accent: "#8b7bff",
     fog: "#060916",

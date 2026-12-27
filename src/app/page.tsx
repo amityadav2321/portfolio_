@@ -7,6 +7,7 @@ import { EngineeringMindset } from "@/components/sections/EngineeringMindset";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
+import { Repositories } from "@/components/sections/Repositories";
 import { Skills } from "@/components/sections/Skills";
 import { SceneStageLoader } from "@/scene/SceneStageLoader";
 
@@ -27,6 +28,7 @@ export default function HomePage() {
         <Experience />
         <Skills />
         <Projects />
+        <Repositories />
         <Achievements />
         <Contact />
       </div>

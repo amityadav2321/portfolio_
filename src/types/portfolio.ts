@@ -5,6 +5,7 @@ export type SectionId =
   | "experience"
   | "skills"
   | "projects"
+  | "repos"
   | "achievements"
   | "contact";
 
@@ -64,6 +65,25 @@ export type ProjectSculptureId =
   | "connectify"
   | "devpilot"
   | "callnix";
+
+export type RepoCategory =
+  | "Featured"
+  | "Full-Stack"
+  | "Backend"
+  | "Frontend"
+  | "Practice";
+
+export interface RepoItem {
+  name: string;
+  description: string;
+  language: string | null;
+  category: RepoCategory;
+  year: string;
+  url: string | null;
+  liveUrl?: string | null;
+  isPrivate?: boolean;
+  stars?: number;
+}
 
 export interface ProjectItem {
   slug: string;

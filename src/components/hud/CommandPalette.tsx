@@ -90,6 +90,21 @@ export function CommandPalette() {
 
     const utilityCommands: CommandEntry[] = [
       {
+        id: "nav-repos",
+        label: "Go to All Repositories",
+        hint: "GITHUB",
+        keywords: "repos repositories github code archive source",
+        action: () => {
+          proceduralAudio.playChime(440, 0.04);
+          if (window.location.pathname !== "/") {
+            router.push("/#repos");
+          } else {
+            document.getElementById("repos")?.scrollIntoView({ behavior: "smooth" });
+          }
+          close();
+        },
+      },
+      {
         id: "whoami",
         label: "whoami",
         hint: "IDENTITY",
