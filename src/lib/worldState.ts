@@ -114,12 +114,14 @@ export interface WorldState {
   skillCluster: number | null;
   commandOpen: boolean;
   audioEnabled: boolean;
+  theme: "dark" | "light";
 }
 
 export const worldState: WorldState = {
   skillCluster: null,
   commandOpen: false,
   audioEnabled: false,
+  theme: "dark",
 };
 
 type BoolListener = (value: boolean) => void;

@@ -11,6 +11,7 @@ export function Achievements() {
     >
       <div
         aria-hidden="true"
+        data-scrim="radial"
         className="pointer-events-none absolute inset-0"
         style={{
           background:

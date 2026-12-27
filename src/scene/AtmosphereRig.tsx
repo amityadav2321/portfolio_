@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { scrollStore } from "@/lib/scrollStore";
-import { getActiveMood } from "@/lib/worldState";
+import { getActiveMood, worldState } from "@/lib/worldState";
 import type { DeviceTier } from "@/hooks/useDeviceTier";
 
 interface AtmosphereRigProps {
@@ -21,12 +21,17 @@ function seeded(i: number, seed: number): number {
 export function AtmosphereRig({ tier, reducedMotion }: AtmosphereRigProps) {
   const fogRef = useRef<THREE.Fog>(null);
   const bgRef = useRef<THREE.Color>(null);
+  const hemiRef = useRef<THREE.HemisphereLight>(null);
+  const keyRef = useRef<THREE.DirectionalLight>(null);
   const cursorLightRef = useRef<THREE.PointLight>(null);
   const accentDirRef = useRef<THREE.DirectionalLight>(null);
   const dustRef = useRef<THREE.Points>(null);
 
   const fogColorTarget = useMemo(() => new THREE.Color("#04060b"), []);
   const accentColorTarget = useMemo(() => new THREE.Color("#2f7bff"), []);
+  const hemiSkyTarget = useMemo(() => new THREE.Color("#9db7e0"), []);
+  const hemiGroundTarget = useMemo(() => new THREE.Color("#080614"), []);
+  const dustColorTarget = useMemo(() => new THREE.Color("#a8c7ff"), []);
 
   // Subtle floating architectural micro-dust distributed along the entire 160m world
   const dustCount = tier === "high" ? 180 : tier === "medium" ? 80 : 0;
@@ -66,32 +71,67 @@ export function AtmosphereRig({ tier, reducedMotion }: AtmosphereRigProps) {
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const mood = getActiveMood();
+    const isLight = worldState.theme === "light";
 
-    fogColorTarget.set(mood.fog);
-    accentColorTarget.set(mood.accent);
+    fogColorTarget.set(isLight ? "#eef3fb" : mood.fog);
+    accentColorTarget.set(isLight ? "#2563eb" : mood.accent);
+    hemiSkyTarget.set(isLight ? "#ffffff" : "#9db7e0");
+    hemiGroundTarget.set(isLight ? "#d7e3f5" : "#080614");
+    dustColorTarget.set(isLight ? "#3b82f6" : "#a8c7ff");
 
     if (fogRef.current) {
-      fogRef.current.color.lerp(fogColorTarget, dt * 2.2);
+      fogRef.current.color.lerp(fogColorTarget, dt * 3.0);
       fogRef.current.near = THREE.MathUtils.damp(
         fogRef.current.near,
-        mood.fogNear,
-        2.2,
+        isLight ? 16 : mood.fogNear,
+        2.4,
         dt
       );
       fogRef.current.far = THREE.MathUtils.damp(
         fogRef.current.far,
-        mood.fogFar,
-        2.2,
+        isLight ? 48 : mood.fogFar,
+        2.4,
         dt
       );
     }
 
     if (bgRef.current) {
-      bgRef.current.lerp(fogColorTarget, dt * 2.2);
+      bgRef.current.lerp(fogColorTarget, dt * 3.0);
+    }
+
+    if (hemiRef.current) {
+      hemiRef.current.color.lerp(hemiSkyTarget, dt * 3.0);
+      hemiRef.current.groundColor.lerp(hemiGroundTarget, dt * 3.0);
+      hemiRef.current.intensity = THREE.MathUtils.damp(
+        hemiRef.current.intensity,
+        isLight ? 1.35 : 0.56,
+        3.0,
+        dt
+      );
+    }
+
+    if (keyRef.current) {
+      keyRef.current.intensity = THREE.MathUtils.damp(
+        keyRef.current.intensity,
+        isLight ? 1.9 : 2.05,
+        3.0,
+        dt
+      );
     }
 
     if (accentDirRef.current) {
       accentDirRef.current.color.lerp(accentColorTarget, dt * 2.6);
+    }
+
+    if (dustRef.current) {
+      const mat = dustRef.current.material as THREE.PointsMaterial;
+      mat.color.lerp(dustColorTarget, dt * 3.0);
+      mat.opacity = THREE.MathUtils.damp(
+        mat.opacity,
+        isLight ? 0.22 : 0.34,
+        3.0,
+        dt
+      );
     }
 
     // Cursor-reactive directional rim sheen gliding ahead of the camera
@@ -133,10 +173,11 @@ export function AtmosphereRig({ tier, reducedMotion }: AtmosphereRigProps) {
       <fog ref={fogRef} attach="fog" args={["#04060b", 14, 44]} />
 
       {/* Dramatic cathedral lighting rig — midnight navy + electric blue + restrained violet rim */}
-      <hemisphereLight args={["#9db7e0", "#080614", 0.56]} />
+      <hemisphereLight ref={hemiRef} args={["#9db7e0", "#080614", 0.56]} />
 
       {/* Overhead silver-white architectural key */}
       <directionalLight
+        ref={keyRef}
         position={[8, 22, 12]}
         intensity={2.05}
         color="#e8effc"

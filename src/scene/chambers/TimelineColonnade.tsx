@@ -2,14 +2,17 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { useTheme } from "@/lib/themeStore";
 import { createBasaltRoughnessTexture } from "@/scene/materials/architecturalMaterials";
 
 /**
  * CHAMBER 02 — THE TIMELINE COLONNADE (Experience & Credentials)
- * Instanced honed-basalt monolith pylons + overhead slit skylights
- * lining the reflective walkway (only 2 draw calls for 24 monumental structures!).
+ * Instanced monolith pylons + overhead slit skylights lining the reflective
+ * walkway (only 2 draw calls for 24 monumental structures!).
+ * Dark mode: honed basalt. Light mode: airy slate-blue architectural stone.
  */
 export function TimelineColonnade() {
+  const isLight = useTheme() === "light";
   const pylonRef = useRef<THREE.InstancedMesh>(null);
   const stripRef = useRef<THREE.InstancedMesh>(null);
 
@@ -53,23 +56,37 @@ export function TimelineColonnade() {
       <instancedMesh ref={pylonRef} args={[undefined, undefined, count]}>
         <boxGeometry args={[1.65, 11, 1.85]} />
         <meshStandardMaterial
-          color="#0b1019"
-          roughness={0.74}
-          metalness={0.2}
-          roughnessMap={basaltTex ?? undefined}
+          key={isLight ? "col-light" : "col-dark"}
+          color={isLight ? "#a6bbd6" : "#0b1019"}
+          roughness={isLight ? 0.78 : 0.74}
+          metalness={isLight ? 0.12 : 0.2}
+          transparent={isLight}
+          opacity={isLight ? 0.56 : 1}
+          roughnessMap={isLight ? undefined : (basaltTex ?? undefined)}
         />
       </instancedMesh>
 
       <instancedMesh ref={stripRef} args={[undefined, undefined, count]}>
         <boxGeometry args={[0.05, 8.6, 0.1]} />
-        <meshBasicMaterial color="#9fc0ef" toneMapped={false} />
+        <meshBasicMaterial
+          key={isLight ? "strip-light" : "strip-dark"}
+          color={isLight ? "#3b82f6" : "#9fc0ef"}
+          transparent={isLight}
+          opacity={isLight ? 0.55 : 1}
+          toneMapped={false}
+        />
       </instancedMesh>
 
       {/* Overhead rhythmic skylight lintels */}
       {[-41, -46, -51, -56, -61].map((z) => (
         <mesh key={z} position={[0, 10.6, z]}>
           <boxGeometry args={[15.5, 0.12, 0.45]} />
-          <meshBasicMaterial color="#b7cff5" transparent opacity={0.48} toneMapped={false} />
+          <meshBasicMaterial
+            color={isLight ? "#60a5fa" : "#b7cff5"}
+            transparent
+            opacity={isLight ? 0.35 : 0.48}
+            toneMapped={false}
+          />
         </mesh>
       ))}
     </group>

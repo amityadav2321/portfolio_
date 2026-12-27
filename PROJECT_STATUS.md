@@ -396,6 +396,29 @@ For each completed development task, record:
 - Outstanding issues.
 - Next recommended task.
 
+### 27 December 2026 — Google Antigravity (Gemini) — Designer-Grade Light Theme Polish Pass
+- **Root cause fixed:** Changed Tailwind v4 `@theme inline` → `@theme` (keeping `next/font` inline) in `src/app/globals.css` so all utility classes and opacity modifiers dynamically honor `html[data-theme="light"]` tokens while leaving the dark theme **100% pixel-identical**.
+- **Sections & 3D polished:**
+  - `#skills` (`Skills.tsx`): full light-mode overhaul (crisp white marquee pills, `#ffffff` cluster cards, slate chips, solid cobalt active tab with `#ffffff` text, and light-mode `ClusterConstellation` SVG).
+  - `#experience` (`Experience.tsx`): added `data-scrim="radial"` and elevated cards to crisp `rgba(255,255,255,0.94)` editorial paper eliminating dark corridor bleed-through.
+  - `AtriumCore.tsx` & `TimelineColonnade.tsx`: balanced `#9bb2cf` / `#a6bbd6` frosted slate-blue architectural columns with cobalt strips and softened daylight canvas veil (`0.16–0.58`) in `SceneCanvas.tsx`.
+  - `#projects` (`Projects.tsx`): added `data-scrim="projects"` daylight orbital gallery backdrop.
+  - `Header.tsx` & `Hero.tsx`: fixed `⌘ K` spacing, removed duplicate `PUNE, INDIA` overlapping pillar above portrait, and gave secondary buttons crisp white tactile surfaces in light mode.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated in sandbox). Server live at `http://localhost:3005`.
+
+### 27 December 2026 — Google Antigravity (Gemini) — Added Architectural Light Theme (`data-theme="light"`)
+- **Tasks completed:** Added a full **Light Theme** (crisp alabaster `#f4f7fc`, pure gallery white cards `#ffffff`, deep charcoal ink `#0c1322`, electric cobalt `#1d64f2` accents) while keeping the existing **dark theme 100% unchanged as the default**. Added `src/lib/themeStore.ts` (`localStorage` key `"ay-theme"`, zero FOUC inline bootstrap script in `src/app/layout.tsx`, synced to `worldState.theme`), `src/components/hud/ThemeToggle.tsx` (Sun/Moon button in `Header.tsx` + `CommandPalette` `Ctrl+K`), light-mode transitions in `AtmosphereRig.tsx`, `MirrorFloor.tsx`, and `SceneCanvas.tsx`, theme-aware SVG colors in `EngineeringMindset.tsx`, and clean `html[data-theme="light"]` token/card/scrim rules in `src/app/globals.css` (preserving `IntroCurtain` dark via `data-keep-dark`).
+- **Files added/changed:** `src/lib/{themeStore,worldState}.ts`, `src/components/hud/{ThemeToggle,CommandPalette}.tsx`, `src/components/layout/Header.tsx`, `src/components/intro/IntroCurtain.tsx`, `src/scene/{AtmosphereRig,MirrorFloor,SceneCanvas}.tsx`, `src/components/sections/{Hero,About,EngineeringMindset,Skills,Achievements,Repositories,Contact}.tsx`, `src/app/{layout,globals.css}`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated, `23s`). Server live at `http://localhost:3005`.
+
+### 27 December 2026 — Google Antigravity (Gemini) — Added All Repositories Section (`#repos`)
+- **Tasks completed:**
+  - Fetched all **24 real public repositories** from `https://api.github.com/users/amityadav2321/repos` and populated `src/data/repos.ts` with verified repo URLs, live demo URLs where deployed (`callnix`, `Connectify-Frontend`, `portfolio_`, `placement-tracker-ai`, `icd11-namaste-sync`, `integra-health`, `FlixGPT`), languages, stars, years, and concise factual descriptions (preserving the `KnowledgeOS` AI/RAG boundary).
+  - Built `src/components/sections/Repositories.tsx` (`id="repos"`) placed between `Projects` and `Achievements`: search bar, category filter pills (`All`, `Featured`, `Full-Stack`, `Backend`, `Frontend`, `Practice`), responsive 3-column grid (9 shown initially with `Show All 24 Repositories`), `PUBLIC` / `PRIVATE` badges, and **strict private-repo handling** (`isPrivate: true` + `url: null` shows name, description, language, and `Details only` with **NO external link**).
+  - Wired `"repos"` into `src/types/portfolio.ts`, `src/lib/worldState.ts`, `src/app/page.tsx`, and `src/components/hud/CommandPalette.tsx` (`Ctrl+K`).
+- **Files added/changed:** `src/data/repos.ts`, `src/components/sections/Repositories.tsx`, `src/types/portfolio.ts`, `src/lib/worldState.ts`, `src/app/page.tsx`, `src/components/hud/CommandPalette.tsx`, `PROJECT_STATUS.md`, `TASKS.md`.
+- **Verification performed:** `npx tsc --noEmit` (`0` errors), `npm run lint` (`0` errors/warnings), `npm run build` (`12/12` static pages generated, `37s`). Server live at `http://localhost:3005`.
+
 ### 25 December 2026 — Google Antigravity (Gemini) — Removed Cursor Circle Animation (`layout.tsx`)
 - **Tasks completed:** Removed `<CursorAura />` from `src/app/layout.tsx` (leaving `src/components/ui/CursorAura.tsx` untouched on disk per `AGENTS.md` rule).
 - **Files changed:** `src/app/layout.tsx`, `PROJECT_STATUS.md`.

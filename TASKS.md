@@ -388,6 +388,9 @@ Status: COMPLETE & LIVE-QA VERIFIED (Ready to push to Vercel)
 - [ ] Optionally remove unused legacy `.png` extracts / v1 scene files after approval.
 - [x] Responsive portrait placement (`Hero` `00` on tablet/desktop `>= 768px`, `About` `01` on mobile `< 768px`).
 - [x] Full-site live QA & alignment polish across `1440×900`, `768×1024`, and `390×844` (fixed `#mindset` `HTTP / WS` gap & tablet SVG scaling, tablet `Header` clipping, `#projects` subtitle wrapping).
+- [x] Added searchable/filterable **All Repositories (`#repos`)** section showing all 24 verified public GitHub repos with direct links (plus `isPrivate: true` no-link support).
+- [ ] Optional: send any private repo names + short descriptions to add to `src/data/repos.ts`.
+- [x] Added full **Light Theme** (`html[data-theme="light"]` Sun/Moon toggle in Header & `Ctrl+K`, persisted via `localStorage`, daylight 3D atmosphere/floor) preserving the existing dark theme 100% untouched.
 - [ ] Commit & push to GitHub to redeploy `https://portfolio-two-iota-cw15yl0qxt.vercel.app/`.
 
 ---

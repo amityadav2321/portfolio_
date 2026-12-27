@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { useDeviceTier } from "@/hooks/useDeviceTier";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
+import { useTheme } from "@/lib/themeStore";
 import { AtmosphereRig } from "@/scene/AtmosphereRig";
 import { MirrorFloor } from "@/scene/MirrorFloor";
 import { WorldDirector } from "@/scene/WorldDirector";
@@ -44,6 +45,7 @@ export default function SceneCanvas() {
   const webglSupported = useWebGLSupport();
   const tier = useDeviceTier();
   const reducedMotion = useReducedMotion();
+  const isLight = useTheme() === "light";
   const [contextLost, setContextLost] = useState(false);
 
   const maxDpr = tier === "high" ? 1.75 : tier === "medium" ? 1.3 : 1.0;
@@ -101,12 +103,13 @@ export default function SceneCanvas() {
           </Suspense>
         </Canvas>
 
-        {/* Localized edge vignette only — keeps 3D world completely unobstructed! */}
+        {/* Localized edge vignette — plus soft daylight veil in light mode so dark 3D pillars recede elegantly */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 transition-opacity duration-300"
           style={{
-            background:
-              "radial-gradient(90% 85% at 58% 45%, rgba(4,6,11,0.0) 0%, rgba(4,6,11,0.18) 65%, rgba(4,6,11,0.52) 100%)",
+            background: isLight
+              ? "radial-gradient(90% 85% at 58% 45%, rgba(241,245,251,0.16) 0%, rgba(241,245,251,0.34) 65%, rgba(241,245,251,0.58) 100%)"
+              : "radial-gradient(90% 85% at 58% 45%, rgba(4,6,11,0.0) 0%, rgba(4,6,11,0.18) 65%, rgba(4,6,11,0.52) 100%)",
           }}
         />
       </div>

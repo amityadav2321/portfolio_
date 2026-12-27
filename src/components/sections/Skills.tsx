@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SKILL_CATEGORIES } from "@/data/skills";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import { useTheme } from "@/lib/themeStore";
 import { setSkillCluster } from "@/lib/worldState";
 import { cn } from "@/lib/utils";
 
@@ -16,9 +17,11 @@ interface TonePalette {
   border: string;
   glow: string;
   pill: string;
+  pillLight: string;
   scan: string;
   bar: string;
   stroke: string;
+  strokeLight: string;
 }
 
 const TONES: TonePalette[] = [
@@ -28,9 +31,11 @@ const TONES: TonePalette[] = [
     border: "hover:border-blue-400/60",
     glow: "rgba(47, 123, 255, 0.28)",
     pill: "border-blue-400/35 bg-blue-500/10 text-blue-100 hover:border-blue-300/70 hover:bg-blue-500/20",
+    pillLight: "border-blue-600/25 bg-blue-50 text-blue-800 hover:border-blue-600/50 hover:bg-blue-100",
     scan: "via-blue-400/80",
     bar: "bg-accent-bright",
     stroke: "#64a5ff",
+    strokeLight: "#1d64f2",
   },
   {
     dot: "bg-cyan-400",
@@ -38,9 +43,11 @@ const TONES: TonePalette[] = [
     border: "hover:border-cyan-400/60",
     glow: "rgba(76, 201, 240, 0.28)",
     pill: "border-cyan-400/35 bg-cyan-500/10 text-cyan-100 hover:border-cyan-300/70 hover:bg-cyan-500/20",
+    pillLight: "border-sky-600/25 bg-sky-50 text-sky-800 hover:border-sky-600/50 hover:bg-sky-100",
     scan: "via-cyan-300/80",
     bar: "bg-cyan-400",
     stroke: "#4cc9f0",
+    strokeLight: "#0284c7",
   },
   {
     dot: "bg-accent-violet",
@@ -48,9 +55,11 @@ const TONES: TonePalette[] = [
     border: "hover:border-indigo-400/65",
     glow: "rgba(139, 123, 255, 0.3)",
     pill: "border-indigo-400/35 bg-indigo-500/10 text-indigo-100 hover:border-indigo-300/70 hover:bg-indigo-500/20",
+    pillLight: "border-indigo-600/25 bg-indigo-50 text-indigo-800 hover:border-indigo-600/50 hover:bg-indigo-100",
     scan: "via-indigo-400/80",
     bar: "bg-accent-violet",
     stroke: "#8b7bff",
+    strokeLight: "#5b52d6",
   },
 ];
 
@@ -68,10 +77,12 @@ function ClusterConstellation({
   title,
   items,
   stroke,
+  isLight,
 }: {
   title: string;
   items: string[];
   stroke: string;
+  isLight: boolean;
 }) {
   const cx = 210;
   const cy = 128;
@@ -91,7 +102,7 @@ function ClusterConstellation({
         rx={rx}
         ry={ry}
         fill="none"
-        stroke="rgba(255,255,255,0.08)"
+        stroke={isLight ? "rgba(15,23,42,0.14)" : "rgba(255,255,255,0.08)"}
         strokeDasharray="4 6"
       />
 
@@ -108,7 +119,7 @@ function ClusterConstellation({
               x2={x}
               y2={y}
               stroke={stroke}
-              strokeOpacity="0.45"
+              strokeOpacity={isLight ? "0.4" : "0.45"}
               strokeWidth="1.2"
             />
             <circle r="2.6" fill={stroke}>
@@ -122,7 +133,7 @@ function ClusterConstellation({
               cx={x}
               cy={y}
               r="5"
-              fill="#070c18"
+              fill={isLight ? "#ffffff" : "#070c18"}
               stroke={stroke}
               strokeWidth="1.5"
             />
@@ -130,7 +141,7 @@ function ClusterConstellation({
               x={x + (Math.cos(angle) >= 0 ? 9 : -9)}
               y={y + 3}
               textAnchor={Math.cos(angle) >= 0 ? "start" : "end"}
-              fill="#e4ecf9"
+              fill={isLight ? "#1e293b" : "#e4ecf9"}
               fontSize="10"
               fontFamily="var(--font-geist-mono), monospace"
             >
@@ -141,12 +152,19 @@ function ClusterConstellation({
       })}
 
       {/* Center hub */}
-      <circle cx={cx} cy={cy} r="28" fill="#081122" stroke={stroke} strokeWidth="1.8" />
+      <circle
+        cx={cx}
+        cy={cy}
+        r="28"
+        fill={isLight ? "#f1f5fb" : "#081122"}
+        stroke={stroke}
+        strokeWidth="1.8"
+      />
       <text
         x={cx}
         y={cy + 3}
         textAnchor="middle"
-        fill="#ffffff"
+        fill={isLight ? "#0b1220" : "#ffffff"}
         fontSize="8.5"
         letterSpacing="0.08em"
         fontFamily="var(--font-geist-mono), monospace"
@@ -163,6 +181,7 @@ function ClusterConstellation({
  */
 export function Skills() {
   const reducedMotion = useReducedMotion();
+  const isLight = useTheme() === "light";
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   const handleSelect = (idx: number | null) => {
@@ -188,6 +207,7 @@ export function Skills() {
       {/* Cohesive midnight-navy / electric-blue / violet atmospheric wash */}
       <div
         aria-hidden="true"
+        data-scrim="radial"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
@@ -229,7 +249,12 @@ export function Skills() {
                 <motion.span
                   layoutId="skills-active-pill"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-full border border-line-accent bg-accent/24 shadow-[0_0_18px_rgba(47,123,255,0.3)]"
+                  className={cn(
+                    "absolute inset-0 -z-10 rounded-full border",
+                    isLight
+                      ? "border-blue-600 bg-accent shadow-[0_6px_18px_rgba(29,100,242,0.28)]"
+                      : "border-line-accent bg-accent/24 shadow-[0_0_18px_rgba(47,123,255,0.3)]"
+                  )}
                   aria-hidden="true"
                 />
               ) : null}
@@ -257,7 +282,12 @@ export function Skills() {
                     <motion.span
                       layoutId="skills-active-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-line-accent bg-accent/24 shadow-[0_0_18px_rgba(47,123,255,0.3)]"
+                      className={cn(
+                        "absolute inset-0 -z-10 rounded-full border",
+                        isLight
+                          ? "border-blue-600 bg-accent shadow-[0_6px_18px_rgba(29,100,242,0.28)]"
+                          : "border-line-accent bg-accent/24 shadow-[0_0_18px_rgba(47,123,255,0.3)]"
+                      )}
                       aria-hidden="true"
                     />
                   ) : null}
@@ -271,9 +301,16 @@ export function Skills() {
         {/* Opposing Dual-Row Ambient Tech Ticker (hover pauses, respects reduced motion) */}
         <div
           aria-hidden="true"
-          className="skill-marquee-wrap relative mt-10 overflow-hidden rounded-[6px] border border-line/70 bg-obsidian/55 py-3 backdrop-blur-sm"
+          className={cn(
+            "skill-marquee-wrap relative mt-10 overflow-hidden rounded-[8px] border py-3 backdrop-blur-sm",
+            isLight
+              ? "border-line bg-white/80 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.12)]"
+              : "border-line/70 bg-obsidian/55"
+          )}
           style={{
             maskImage:
+              "linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%)",
+            WebkitMaskImage:
               "linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%)",
           }}
         >
@@ -288,7 +325,12 @@ export function Skills() {
               return (
                 <span
                   key={`a-${item.name}-${i}`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-[#080f1f]/90 px-3.5 py-1 font-mono text-[11px] text-ink/90"
+                  className={cn(
+                    "inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px]",
+                    isLight
+                      ? "border-slate-900/12 bg-slate-50 text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+                      : "border-white/10 bg-[#080f1f]/90 text-ink/90"
+                  )}
                 >
                   <span className={cn("h-1.5 w-1.5 rounded-full", tone.dot)} />
                   {item.name}
@@ -308,7 +350,12 @@ export function Skills() {
               return (
                 <span
                   key={`b-${item.name}-${i}`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-[#080f1f]/90 px-3.5 py-1 font-mono text-[11px] text-ink/85"
+                  className={cn(
+                    "inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px]",
+                    isLight
+                      ? "border-slate-900/12 bg-slate-50 text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+                      : "border-white/10 bg-[#080f1f]/90 text-ink/85"
+                  )}
                 >
                   <span className={cn("h-1.5 w-1.5 rounded-full", tone.dot)} />
                   {item.name}
@@ -328,8 +375,17 @@ export function Skills() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.99 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="relative overflow-hidden rounded-[8px] border border-line-accent/60 bg-[#050a16]/88 p-6 backdrop-blur-md sm:p-8"
-                style={{ boxShadow: `0 22px 60px -20px ${activeTone.glow}` }}
+                className={cn(
+                  "relative overflow-hidden rounded-[10px] border p-6 backdrop-blur-md sm:p-8",
+                  isLight
+                    ? "border-line-accent/55 bg-white/95"
+                    : "border-line-accent/60 bg-[#050a16]/88"
+                )}
+                style={{
+                  boxShadow: isLight
+                    ? "0 20px 48px -22px rgba(29, 100, 242, 0.22)"
+                    : `0 22px 60px -20px ${activeTone.glow}`,
+                }}
               >
                 {/* Sweeping top laser accent */}
                 {!reducedMotion ? (
@@ -388,7 +444,7 @@ export function Skills() {
                           }}
                           className={cn(
                             "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors",
-                            activeTone.pill
+                            isLight ? activeTone.pillLight : activeTone.pill
                           )}
                         >
                           <Sparkles className="h-3 w-3 opacity-70" aria-hidden="true" />
@@ -403,7 +459,8 @@ export function Skills() {
                     <ClusterConstellation
                       title={activeCategory.title}
                       items={activeCategory.items.slice(0, 8)}
-                      stroke={activeTone.stroke}
+                      stroke={isLight ? activeTone.strokeLight : activeTone.stroke}
+                      isLight={isLight}
                     />
                   </div>
                 </div>
@@ -435,11 +492,16 @@ export function Skills() {
                       onMouseLeave={() => setSkillCluster(null)}
                       onClick={() => handleSelect(idx)}
                       className={cn(
-                        "group relative flex flex-col items-start justify-between overflow-hidden rounded-[8px] border border-line bg-[#060b18]/78 p-5 text-left backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#091226]/90",
+                        "group relative flex flex-col items-start justify-between overflow-hidden rounded-[10px] border p-5 text-left backdrop-blur-md transition-all duration-300 hover:-translate-y-1",
+                        isLight
+                          ? "border-slate-900/15 bg-white/95 hover:border-blue-600/45 hover:bg-white"
+                          : "border-line bg-[#060b18]/78 hover:bg-[#091226]/90",
                         tone.border
                       )}
                       style={{
-                        boxShadow: "0 14px 36px -22px rgba(0,0,0,0.85)",
+                        boxShadow: isLight
+                          ? "0 12px 30px -18px rgba(15, 23, 42, 0.16)"
+                          : "0 14px 36px -22px rgba(0,0,0,0.85)",
                       }}
                     >
                       {/* Animated top laser sweep visible on hover */}
@@ -498,8 +560,10 @@ export function Skills() {
                           <span
                             key={skill}
                             className={cn(
-                              "inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10.5px] text-ink-secondary transition-colors",
-                              "group-hover:border-white/18 group-hover:text-ink"
+                              "inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] transition-colors",
+                              isLight
+                                ? "border-slate-900/14 bg-[#edf2fa] text-slate-800 group-hover:border-blue-600/30 group-hover:text-slate-950"
+                                : "border-white/10 bg-white/[0.03] text-ink-secondary group-hover:border-white/18 group-hover:text-ink"
                             )}
                           >
                             {skill}
@@ -509,7 +573,7 @@ export function Skills() {
                           <span
                             className={cn(
                               "inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10.5px]",
-                              tone.pill
+                              isLight ? tone.pillLight : tone.pill
                             )}
                           >
                             +{category.items.length - 6} more

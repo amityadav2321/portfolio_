@@ -122,6 +122,7 @@ export function IntroCurtain() {
       role="status"
       aria-live="polite"
       aria-label="Initializing AMIT.EXE"
+      data-keep-dark="true"
       className={`fixed inset-0 z-[130] overflow-hidden ${
         isOpening ? "pointer-events-none" : ""
       }`}

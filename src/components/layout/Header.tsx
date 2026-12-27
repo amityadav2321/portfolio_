@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, Terminal } from "lucide-react";
 import { AudioToggle } from "@/components/hud/AudioToggle";
+import { ThemeToggle } from "@/components/hud/ThemeToggle";
 import { MobileDrawer } from "@/components/layout/MobileDrawer";
 import { NAV_ITEMS, PROFILE } from "@/data/profile";
 import { useSectionSpy } from "@/hooks/useSectionSpy";
@@ -92,9 +93,14 @@ export function Header() {
               className="hidden h-8 items-center gap-2 rounded-full border border-line-strong bg-obsidian/55 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary backdrop-blur-sm transition-colors hover:border-line-accent hover:text-ink sm:inline-flex"
             >
               <Terminal className="h-3 w-3 text-accent-bright" aria-hidden="true" />
-              <span>Jump · ⌘K</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span>Jump</span>
+                <span aria-hidden="true">·</span>
+                <span className="tracking-[0.06em]">⌘K</span>
+              </span>
             </button>
 
+            <ThemeToggle />
             <AudioToggle />
 
             {github ? (

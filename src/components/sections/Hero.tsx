@@ -23,6 +23,7 @@ export function Hero() {
       {/* Subtle bottom-left localized scrim only — Atrium Core shines completely unobstructed */}
       <div
         aria-hidden="true"
+        data-scrim="bottom"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]"
         style={{
           background:
@@ -87,7 +88,7 @@ export function Hero() {
             className="group relative hidden w-full md:block md:max-w-[236px] lg:max-w-[300px] xl:max-w-[340px]"
           >
             {/* Subtle index header above frame */}
-            <div className="mb-2 flex items-center justify-between px-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-secondary">
+            <div className="mb-2 flex items-center justify-start px-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-secondary">
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-status-live shadow-[0_0_8px_rgba(52,211,153,0.85)]"
@@ -95,7 +96,6 @@ export function Hero() {
                 />
                 <span>Portrait — 00</span>
               </span>
-              <span className="text-ink-muted">{PROFILE.location ?? "India"}</span>
             </div>
 
             <div

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   /* Core Surfaces — Deep Black / Midnight Navy / Very Dark Blue */
   --color-obsidian: #03050a;
   --color-graphite: #0a0f1c;
@@ -28,14 +28,16 @@
   --color-background: var(--color-obsidian);
   --color-foreground: var(--color-ink);
 
-  /* Typography */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-
   /* Radii */
   --radius-editorial: 2px;
   --radius-panel: 4px;
+}
+
+@theme inline {
+  /* Typography kept inline so next/font CSS vars on <html> always resolve */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
@@ -242,4 +244,252 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ============================================================================
+   LIGHT THEME — Cool Architectural Alabaster & Electric Cobalt
+   Default dark theme above remains 100% unchanged and pixel-identical.
+   Now that colors live in @theme (not @theme inline), overriding CSS vars
+   cleanly updates EVERY Tailwind utility, opacity modifier, button, card,
+   header, footer, modal, and badge across the entire website.
+   ============================================================================ */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces — crisp cool alabaster canvas + pure gallery white cards */
+  --color-obsidian: #f1f5fb;
+  --color-graphite: #ffffff;
+  --color-slate-surface: #e4ecf7;
+
+  /* Ink / Typography — deep obsidian-navy charcoal (WCAG AA/AAA) */
+  --color-ink: #0b1220;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #55657d;
+
+  /* Electric Cobalt Primary + Restrained Indigo Secondary */
+  --color-accent: #1d64f2;
+  --color-accent-bright: #174ec4;
+  --color-accent-dim: #1e40af;
+  --color-accent-violet: #5b52d6;
+  --color-status-live: #16a34a;
+
+  /* Structural Borders */
+  --color-line: rgba(15, 23, 42, 0.11);
+  --color-line-strong: rgba(15, 23, 42, 0.2);
+  --color-line-accent: rgba(29, 100, 242, 0.45);
+  --color-line-violet: rgba(91, 82, 214, 0.36);
+
+  --background: #f1f5fb;
+  --foreground: #0b1220;
+  background-color: #f1f5fb;
+  color: #0b1220;
+}
+
+html[data-theme="light"] .bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .bg-core-atmosphere {
+  background-image:
+    radial-gradient(60% 45% at 72% 28%, rgba(29, 100, 242, 0.1), transparent 70%),
+    radial-gradient(45% 35% at 15% 80%, rgba(91, 82, 214, 0.06), transparent 70%);
+}
+
+/* Soft daylight remap for the few hardcoded dark card fills */
+html[data-theme="light"] main [class*="bg-[#040812"],
+html[data-theme="light"] main [class*="bg-[#040711"],
+html[data-theme="light"] main [class*="bg-[#060914"],
+html[data-theme="light"] main [class*="bg-[#060a14"],
+html[data-theme="light"] main [class*="bg-[#070c18"],
+html[data-theme="light"] main [class*="bg-[#050914"],
+html[data-theme="light"] main [class*="bg-[#060912"],
+html[data-theme="light"] main [class*="bg-[#070b14"],
+html[data-theme="light"] main [class*="bg-[#080e1c"],
+html[data-theme="light"] main [class*="bg-[#060a16"],
+html[data-theme="light"] main [class*="bg-[#0a1120"] {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 12px 34px -20px rgba(15, 23, 42, 0.16);
+}
+
+/* Fix hardcoded #03050c band on #projects so it flows seamlessly in daylight */
+html[data-theme="light"] #projects {
+  background-color: rgba(241, 245, 251, 0.92) !important;
+}
+
+html[data-theme="light"] [data-scrim="projects"] {
+  background:
+    radial-gradient(52% 48% at 50% 52%, rgba(29, 100, 242, 0.12) 0%, rgba(219, 234, 254, 0.35) 45%, rgba(241, 245, 251, 0.95) 85%),
+    radial-gradient(35% 32% at 15% 75%, rgba(91, 82, 214, 0.1), transparent 72%),
+    radial-gradient(32% 30% at 88% 72%, rgba(29, 100, 242, 0.11), transparent 72%) !important;
+}
+
+html[data-theme="light"] main [class*="border-white/10"],
+html[data-theme="light"] main [class*="border-white/12"],
+html[data-theme="light"] main [class*="border-white/15"],
+html[data-theme="light"] main [class*="border-white/20"] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme="light"] main .bg-white\/\[0\.04\],
+html[data-theme="light"] main [class*="hover:bg-white/"]:hover {
+  background-color: rgba(29, 100, 242, 0.06) !important;
+}
+
+html[data-theme="light"] main .bg-white\/15 {
+  background-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Readable charcoal for hardcoded text-white inside sections (excludes solid primary buttons & active blue tab pills) */
+html[data-theme="light"] main [class*="text-white"]:not([class*="bg-ink"]):not([class*="bg-accent"]):not([class*="bg-blue-6"]):not([class*="bg-obsidian"]):not([role="tab"][aria-selected="true"]):not([data-keep-dark="true"] *) {
+  color: #0b1220;
+}
+
+/* Ensure active Skills tab pill stays crisp white on solid royal cobalt */
+html[data-theme="light"] #skills [role="tab"][aria-selected="true"] {
+  color: #ffffff !important;
+}
+
+/* Elevate Experience & Education cards to crisp editorial paper in light mode */
+html[data-theme="light"] #experience .border-t.border-b {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-radius: 10px;
+  box-shadow: 0 18px 46px -24px rgba(15, 23, 42, 0.16);
+}
+
+/* Tactile crisp secondary buttons on light Hero & Contact */
+html[data-theme="light"] #hero a[class*="bg-obsidian"],
+html[data-theme="light"] #contact a[class*="bg-obsidian"],
+html[data-theme="light"] #contact button[class*="bg-obsidian"] {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.2);
+}
+
+/* Monumental Projects headline & subtitle in crisp sapphire-to-cobalt */
+html[data-theme="light"] #projects-heading,
+html[data-theme="light"] #projects-heading-compact {
+  background-image: linear-gradient(180deg, #0b1220 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 28px rgba(29, 100, 242, 0.18));
+}
+
+html[data-theme="light"] #projects .text-sky-100\/90 {
+  color: #1e3a8a;
+}
+
+/* Rich saturated accent labels on light cards */
+html[data-theme="light"] main .text-teal-200,
+html[data-theme="light"] main .text-teal-100 {
+  color: #0f766e;
+}
+html[data-theme="light"] main .text-blue-200,
+html[data-theme="light"] main .text-blue-100,
+html[data-theme="light"] main .text-sky-200,
+html[data-theme="light"] main .text-sky-300 {
+  color: #1d4ed8;
+}
+html[data-theme="light"] main .text-indigo-200,
+html[data-theme="light"] main .text-indigo-100 {
+  color: #4338ca;
+}
+html[data-theme="light"] main .text-cyan-200,
+html[data-theme="light"] main .text-cyan-300 {
+  color: #0369a1;
+}
+html[data-theme="light"] main .text-amber-200,
+html[data-theme="light"] main .text-amber-300 {
+  color: #92400e;
+}
+html[data-theme="light"] main .text-rose-200,
+html[data-theme="light"] main .text-rose-300 {
+  color: #be123c;
+}
+html[data-theme="light"] main .text-emerald-200,
+html[data-theme="light"] main .text-emerald-300 {
+  color: #047857;
+}
+html[data-theme="light"] main .text-orange-100,
+html[data-theme="light"] main .text-orange-200 {
+  color: #c2410c;
+}
+html[data-theme="light"] main .text-yellow-100,
+html[data-theme="light"] main .text-yellow-200 {
+  color: #a16207;
+}
+
+/* Soft daylight edge fade masks on Certificate & Skills marquees */
+html[data-theme="light"] #achievements [class*="from-[#040711]"],
+html[data-theme="light"] #skills [class*="from-obsidian"] {
+  --tw-gradient-from: #f1f5fb var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] #hero [style*="text-shadow"],
+html[data-theme="light"] #contact [style*="text-shadow"] {
+  text-shadow: none !important;
+}
+
+/* Airy daylight scrims */
+html[data-theme="light"] [data-scrim="bottom"] {
+  background: linear-gradient(0deg, rgba(241, 245, 251, 0.94) 0%, rgba(241, 245, 251, 0.56) 55%, rgba(241, 245, 251, 0) 100%) !important;
+}
+
+html[data-theme="light"] [data-scrim="left"] {
+  background: linear-gradient(90deg, rgba(241, 245, 251, 0.95) 0%, rgba(241, 245, 251, 0.72) 50%, rgba(241, 245, 251, 0) 84%) !important;
+}
+
+html[data-theme="light"] [data-scrim="radial"] {
+  background: radial-gradient(80% 70% at 50% 48%, rgba(241, 245, 251, 0.92) 0%, rgba(241, 245, 251, 0.68) 72%, rgba(241, 245, 251, 0.25) 100%) !important;
+}
+
+/* Keep Hero/About portrait caption crisp white over the photo's dark bottom vignette */
+html[data-theme="light"] #hero figure .text-ink\/95,
+html[data-theme="light"] #about figure .text-ink,
+html[data-theme="light"] #about figure .text-ink\/80 {
+  color: #f4f6fb !important;
+}
+
+/* Crisp frosted daylight Header bar */
+html[data-theme="light"] header {
+  background-image: linear-gradient(180deg, rgba(241, 245, 251, 0.92), rgba(241, 245, 251, 0.45) 75%, transparent);
+}
+
+/* Soft daylight Certificate Lightbox backing */
+html[data-theme="light"] [role="dialog"] [class*="bg-[#060912]"] {
+  background-color: #f8fafc !important;
+}
+
+/* Clean soft tints for placeholder certificate plates */
+html[data-theme="light"] [class*="from-[#1f160a]"],
+html[data-theme="light"] [class*="from-[#220b0d]"],
+html[data-theme="light"] [class*="from-[#0a1a36]"],
+html[data-theme="light"] [class*="from-[#091c34]"],
+html[data-theme="light"] [class*="from-[#1e150c]"],
+html[data-theme="light"] [class*="from-[#241b08]"],
+html[data-theme="light"] [class*="from-[#151923]"],
+html[data-theme="light"] [class*="from-[#081d2c]"],
+html[data-theme="light"] [class*="from-[#072116]"] {
+  background-image: linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+/* Restore pure dark tokens inside IntroCurtain vault doors regardless of active theme */
+html[data-theme="light"] [data-keep-dark="true"] {
+  --color-obsidian: #03050a;
+  --color-graphite: #0a0f1c;
+  --color-ink: #f4f6fb;
+  --color-ink-secondary: #a7b4c9;
+  --color-ink-muted: #8a98b0;
+  --color-accent: #2f7bff;
+  --color-accent-bright: #64a5ff;
+  --color-accent-violet: #8b7bff;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+  --color-line-accent: rgba(47, 123, 255, 0.5);
+  color: #f4f6fb;
 }

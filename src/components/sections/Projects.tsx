@@ -359,6 +359,7 @@ export function Projects() {
       {/* Atmospheric midnight-blue & subtle violet radial backdrop */}
       <div
         aria-hidden="true"
+        data-scrim="projects"
         className="pointer-events-none absolute inset-0"
         style={{
           background:

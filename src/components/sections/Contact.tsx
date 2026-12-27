@@ -38,6 +38,7 @@ export function Contact() {
       {/* Subtle lower horizon fade only so the colossal twilight portal shines above */}
       <div
         aria-hidden="true"
+        data-scrim="bottom"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]"
         style={{
           background:

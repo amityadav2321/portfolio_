@@ -7,6 +7,7 @@ import { ArrowRight, Command, Terminal, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import { toggleTheme } from "@/lib/themeStore";
 import {
   setCommandPaletteOpen,
   subscribeCommandPalette,
@@ -144,6 +145,17 @@ export function CommandPalette() {
             return `Copied ${PROFILE.email} to clipboard.`;
           }
           return "No public email configured yet.";
+        },
+      },
+      {
+        id: "theme",
+        label: "Toggle light / dark theme",
+        hint: "THEME",
+        keywords: "theme light dark mode appearance color",
+        action: () => {
+          const next = toggleTheme();
+          proceduralAudio.playChime(next === "light" ? 659.25 : 392, 0.04);
+          return `Switched to ${next.toUpperCase()} theme.`;
         },
       },
       {

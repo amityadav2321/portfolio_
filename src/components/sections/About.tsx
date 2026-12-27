@@ -110,6 +110,7 @@ export function About() {
       {/* Subtle left-side scrim only so the 5-layer 3D tower stays vivid */}
       <div
         aria-hidden="true"
+        data-scrim="left"
         className="pointer-events-none absolute inset-0"
         style={{
           background:

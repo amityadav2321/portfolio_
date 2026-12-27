@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useTheme } from "@/lib/themeStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { cn } from "@/lib/utils";
 
@@ -258,6 +259,7 @@ const WORKFLOW_STEPS = [
 ];
 
 export function EngineeringMindset() {
+  const isLight = useTheme() === "light";
   const [selectedId, setSelectedId] = useState<NodeId>("api");
   const [playing, setPlaying] = useState(true);
 
@@ -302,8 +304,9 @@ export function EngineeringMindset() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(80% 72% at 50% 50%, rgba(3,5,10,0.84) 0%, rgba(3,5,10,0.54) 70%, rgba(3,5,10,0.18) 100%)",
+          background: isLight
+            ? "radial-gradient(80% 72% at 50% 50%, rgba(244,247,252,0.88) 0%, rgba(244,247,252,0.6) 70%, rgba(244,247,252,0.22) 100%)"
+            : "radial-gradient(80% 72% at 50% 50%, rgba(3,5,10,0.84) 0%, rgba(3,5,10,0.54) 70%, rgba(3,5,10,0.18) 100%)",
         }}
       />
 
@@ -426,15 +429,15 @@ export function EngineeringMindset() {
                 width="852"
                 height="24"
                 rx="4"
-                fill="rgba(47,123,255,0.06)"
-                stroke="rgba(100,165,255,0.24)"
+                fill={isLight ? "rgba(29,100,242,0.06)" : "rgba(47,123,255,0.06)"}
+                stroke={isLight ? "rgba(29,100,242,0.28)" : "rgba(100,165,255,0.24)"}
                 strokeWidth="1"
               />
               <text
                 x="450"
                 y="287"
                 textAnchor="middle"
-                fill="#8a98b0"
+                fill={isLight ? "#334155" : "#8a98b0"}
                 fontSize="9"
                 fontFamily="var(--font-geist-mono), monospace"
                 letterSpacing="0.14em"
@@ -445,7 +448,11 @@ export function EngineeringMindset() {
               {/* Flow Connectors + Animated Packets */}
               {FLOW_PATHS.map((path, idx) => {
                 const active = isPathHighlighted(path);
-                const color = active ? getToneColor(path.tone) : "rgba(255,255,255,0.2)";
+                const color = active
+                  ? getToneColor(path.tone)
+                  : isLight
+                    ? "rgba(12,19,34,0.24)"
+                    : "rgba(255,255,255,0.2)";
                 const marker = active
                   ? path.tone === "violet"
                     ? "url(#arrowViolet)"
@@ -482,7 +489,15 @@ export function EngineeringMindset() {
                         x={path.labelX}
                         y={path.labelY}
                         textAnchor="middle"
-                        fill={active ? "#dcebff" : "#7c8aa3"}
+                        fill={
+                          active
+                            ? isLight
+                              ? "#0c1322"
+                              : "#dcebff"
+                            : isLight
+                              ? "#475569"
+                              : "#7c8aa3"
+                        }
                         fontSize={path.id === "fe-api" ? "7.8" : "8.5"}
                         fontFamily="var(--font-geist-mono), monospace"
                         letterSpacing={path.id === "fe-api" ? "0.02em" : "0.06em"}
@@ -499,10 +514,16 @@ export function EngineeringMindset() {
                 const isSelected = node.id === selectedId;
                 const strokeActive =
                   node.tone === "violet"
-                    ? "#8b7bff"
+                    ? isLight
+                      ? "#5b52d6"
+                      : "#8b7bff"
                     : node.tone === "cyan"
-                      ? "#4cc9f0"
-                      : "#64a5ff";
+                      ? isLight
+                        ? "#0284c7"
+                        : "#4cc9f0"
+                      : isLight
+                        ? "#1d64f2"
+                        : "#64a5ff";
 
                 return (
                   <g
@@ -529,13 +550,27 @@ export function EngineeringMindset() {
                       fill={
                         isSelected
                           ? node.tone === "violet"
-                            ? "rgba(139,123,255,0.18)"
+                            ? isLight
+                              ? "rgba(99,91,255,0.12)"
+                              : "rgba(139,123,255,0.18)"
                             : node.tone === "cyan"
-                              ? "rgba(76,201,240,0.16)"
-                              : "rgba(47,123,255,0.2)"
-                          : "#080e1c"
+                              ? isLight
+                                ? "rgba(2,132,199,0.1)"
+                                : "rgba(76,201,240,0.16)"
+                              : isLight
+                                ? "rgba(29,100,242,0.11)"
+                                : "rgba(47,123,255,0.2)"
+                          : isLight
+                            ? "#ffffff"
+                            : "#080e1c"
                       }
-                      stroke={isSelected ? strokeActive : "rgba(255,255,255,0.18)"}
+                      stroke={
+                        isSelected
+                          ? strokeActive
+                          : isLight
+                            ? "rgba(12,19,34,0.18)"
+                            : "rgba(255,255,255,0.18)"
+                      }
                       strokeWidth={isSelected ? 1.8 : 1}
                     />
 
@@ -543,7 +578,7 @@ export function EngineeringMindset() {
                     <text
                       x={node.x + 12}
                       y={node.y + 18}
-                      fill={isSelected ? strokeActive : "#8a98b0"}
+                      fill={isSelected ? strokeActive : isLight ? "#52627a" : "#8a98b0"}
                       fontSize="8.5"
                       fontFamily="var(--font-geist-mono), monospace"
                       letterSpacing="0.12em"
@@ -556,14 +591,28 @@ export function EngineeringMindset() {
                       cx={node.x + node.w - 13}
                       cy={node.y + 14}
                       r="3"
-                      fill={isSelected ? strokeActive : "rgba(255,255,255,0.16)"}
+                      fill={
+                        isSelected
+                          ? strokeActive
+                          : isLight
+                            ? "rgba(12,19,34,0.18)"
+                            : "rgba(255,255,255,0.16)"
+                      }
                     />
 
                     {/* Title */}
                     <text
                       x={node.x + 12}
                       y={node.y + 38}
-                      fill={isSelected ? "#ffffff" : "#dce4f2"}
+                      fill={
+                        isSelected
+                          ? isLight
+                            ? "#0c1322"
+                            : "#ffffff"
+                          : isLight
+                            ? "#1e293b"
+                            : "#dce4f2"
+                      }
                       fontSize="12"
                       fontWeight="600"
                       fontFamily="var(--font-space-grotesk), sans-serif"
@@ -575,7 +624,7 @@ export function EngineeringMindset() {
                     <text
                       x={node.x + 12}
                       y={node.y + 52}
-                      fill="#8a98b0"
+                      fill={isLight ? "#52627a" : "#8a98b0"}
                       fontSize="8.5"
                       fontFamily="var(--font-geist-mono), monospace"
                     >
